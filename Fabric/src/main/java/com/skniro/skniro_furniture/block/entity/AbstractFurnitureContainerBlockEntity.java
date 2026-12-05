@@ -131,7 +131,9 @@ public abstract class AbstractFurnitureContainerBlockEntity extends BaseContaine
 
     @Override
     public void setChanged() {
-        level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        if (this.level != null) {
+            this.level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), 3);
+        }
         super.setChanged();
     }
 

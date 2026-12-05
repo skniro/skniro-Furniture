@@ -49,21 +49,24 @@ public class PlateBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos,
                                          Player player, InteractionHand hand, BlockHitResult hit) {
-        if(world.getBlockEntity(pos) instanceof PlateBlockEntity BlockEntity) {
-            if(BlockEntity.isEmpty() && !stack.isEmpty()) {
-                BlockEntity.setItem(0, stack.copyWithCount(1));
-                world.playSound(player, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 1f, 2f);
+        if (world.isClientSide()) {
+            return InteractionResult.SUCCESS;
+        }
+        if (world.getBlockEntity(pos) instanceof PlateBlockEntity blockEntity) {
+            if (blockEntity.isEmpty() && !stack.isEmpty()) {
+                blockEntity.setItem(0, stack.copyWithCount(1));
+                world.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 1f, 2f);
                 stack.shrink(1);
 
-                BlockEntity.setChanged();
-                world.sendBlockUpdated(pos, state, state, 0);
-            } else if(stack.isEmpty() && !player.isShiftKeyDown()) {
-                ItemStack stackOnPedestal = BlockEntity.getItem(0);
-                player.setItemInHand(InteractionHand.MAIN_HAND, stackOnPedestal);
-                world.playSound(player, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 1f, 1f);
-                BlockEntity.clearContent();
-                BlockEntity.setChanged();
-                world.sendBlockUpdated(pos, state, state, 0);
+                blockEntity.setChanged();
+                world.sendBlockUpdated(pos, state, state, Block.UPDATE_ALL);
+            } else if (!blockEntity.isEmpty() && stack.isEmpty() && !player.isShiftKeyDown()) {
+                ItemStack stackOnPedestal = blockEntity.getItem(0).copy();
+                player.setItemInHand(hand, stackOnPedestal);
+                world.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 1f, 1f);
+                blockEntity.clearContent();
+                blockEntity.setChanged();
+                world.sendBlockUpdated(pos, state, state, Block.UPDATE_ALL);
             }
         }
 

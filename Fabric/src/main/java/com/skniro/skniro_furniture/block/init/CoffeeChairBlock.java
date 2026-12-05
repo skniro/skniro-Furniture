@@ -101,6 +101,15 @@ public class CoffeeChairBlock extends HorizontalDirectionalBlock implements Enti
     }
 
     @Override
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean moved) {
+        for (ChairEntity seat : level.getEntities(MapleEntityType.CHAIR_ENTITY, new AABB(pos), chair -> true)) {
+            seat.ejectPassengers();
+            seat.discard();
+        }
+        super.affectNeighborsAfterRemoval(state, level, pos, moved);
+    }
+
+    @Override
     public List<BlockPos> getDecorationPositions(Level level, BlockPos pos, BlockState state) {
         return List.of(pos);
     }

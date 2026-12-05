@@ -45,9 +45,12 @@ public class PlateBlockEntityRenderer implements BlockEntityRenderer<PlateBlockE
     }
 
     private int getLightLevel(Level world, BlockPos pos) {
+        if (world == null) {
+            return LightCoordsUtil.FULL_BRIGHT;
+        }
         int bLight = world.getBrightness(LightLayer.BLOCK, pos);
         int sLight = world.getBrightness(LightLayer.SKY, pos);
-        return LightCoordsUtil.pack(bLight, Math.max(sLight, 15));
+        return LightCoordsUtil.pack(bLight, sLight);
     }
 
     @Override

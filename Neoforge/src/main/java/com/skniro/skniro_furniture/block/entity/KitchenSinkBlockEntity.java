@@ -58,8 +58,8 @@ public class KitchenSinkBlockEntity extends BlockEntity implements MenuProvider,
             @Override
             public void set(int index, int value) {
                 switch (index) {
-                    case 0: KitchenSinkBlockEntity.this.progress = value;
-                    case 1: KitchenSinkBlockEntity.this.maxProgress = value;
+                    case 0 -> KitchenSinkBlockEntity.this.progress = value;
+                    case 1 -> KitchenSinkBlockEntity.this.maxProgress = value;
                 }
             }
 
@@ -80,7 +80,9 @@ public class KitchenSinkBlockEntity extends BlockEntity implements MenuProvider,
 
     @Override
     public void setChanged() {
-        level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        if (this.level != null) {
+            this.level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), 3);
+        }
         super.setChanged();
     }
 

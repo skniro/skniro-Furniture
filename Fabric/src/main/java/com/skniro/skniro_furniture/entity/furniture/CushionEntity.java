@@ -52,6 +52,14 @@ public class CushionEntity extends Entity {
     }
 
     @Override
+    public void tick() {
+        super.tick();
+        if (!this.level().isClientSide() && this.tickCount > 0 && this.getPassengers().isEmpty()) {
+            this.discard();
+        }
+    }
+
+    @Override
     protected void removePassenger(Entity passenger) {
         super.removePassenger(passenger);
         if (!this.level().isClientSide() && this.getRemovalReason() == null) {

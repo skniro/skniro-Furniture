@@ -37,7 +37,7 @@ public class SofaBlock extends HorizontalDirectionalBlock {
 
     public SofaBlock(Properties settings) {
         super(settings);
-        this.registerDefaultState(this.stateDefinition.any().setValue(LEFT,false).setValue(RIGHT,false));
+        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LEFT,false).setValue(RIGHT,false));
     }
 
     @Override
@@ -69,6 +69,15 @@ public class SofaBlock extends HorizontalDirectionalBlock {
             player.startRiding(entity);
         }
         return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean moved) {
+        for (SofaEntity seat : level.getEntities(MapleEntityType.SOFA_ENTITY.get(), new AABB(pos), chair -> true)) {
+            seat.ejectPassengers();
+            seat.discard();
+        }
+        super.affectNeighborsAfterRemoval(state, level, pos, moved);
     }
 
 

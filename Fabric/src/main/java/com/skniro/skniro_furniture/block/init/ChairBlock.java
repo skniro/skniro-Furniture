@@ -47,6 +47,15 @@ public class ChairBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean moved) {
+        for (ChairEntity seat : level.getEntities(MapleEntityType.CHAIR_ENTITY, new AABB(pos), chair -> true)) {
+            seat.ejectPassengers();
+            seat.discard();
+        }
+        super.affectNeighborsAfterRemoval(state, level, pos, moved);
+    }
+
+    @Override
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return SHAPE;
     }
