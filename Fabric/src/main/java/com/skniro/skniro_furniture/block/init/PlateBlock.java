@@ -55,9 +55,6 @@ public class PlateBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos,
                                          Player player, InteractionHand hand, BlockHitResult hit) {
-        if (world.isClientSide()) {
-            return InteractionResult.SUCCESS;
-        }
         if (world.getBlockEntity(pos) instanceof PlateBlockEntity blockEntity) {
             if (blockEntity.isEmpty() && !stack.isEmpty()) {
                 blockEntity.setItem(0, stack.copyWithCount(1));

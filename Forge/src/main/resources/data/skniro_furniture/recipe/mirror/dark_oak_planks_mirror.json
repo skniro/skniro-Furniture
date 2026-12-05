@@ -1,17 +1,17 @@
 {
-    "type": "minecraft:crafting_shaped",
-    "pattern": [
-        "PGP",
-        "PIP",
-        "PGP"
-    ],
-    "key": {
-        "P": "minecraft:dark_oak_planks",
-        "G": "minecraft:glass",
-        "I": "minecraft:iron_ingot"
-    },
-    "result": {
-        "count": 1,
-        "id": "skniro_furniture:dark_oak_planks_mirror"
-    }
+  "type": "minecraft:crafting_shaped",
+  "group": "mirror",
+  "key": {
+    "G": "minecraft:glass",
+    "I": "minecraft:iron_ingot",
+    "P": "minecraft:dark_oak_planks"
+  },
+  "pattern": [
+    "PGP",
+    "PGP",
+    "PIP"
+  ],
+  "result": {
+    "id": "skniro_furniture:dark_oak_planks_mirror"
+  }
 }
