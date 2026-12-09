@@ -1,1 +1,0 @@
-´íÎó: ÕÒ²»µ½Àà: net.fabricmc.fabric.api.datagen.v1.provider.FabricAdvancementProvider

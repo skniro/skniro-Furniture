@@ -6,10 +6,7 @@ import com.skniro.skniro_furniture.recipe.FurnitureRecipeType;
 import com.skniro.skniro_furniture.recipe.KitchenSinkRecipe;
 import com.skniro.skniro_furniture.recipe.KitchenSinkRecipeInput;
 import com.skniro.skniro_furniture.screen.KitchenSinkBlockScreenHandler;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.NonNullList;
+import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
@@ -207,7 +204,7 @@ public class KitchenSinkBlockEntity extends BlockEntity implements MenuProvider,
 
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registryLookup) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registryLookup) {
         return saveWithoutMetadata(registryLookup);
     }
 }

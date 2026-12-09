@@ -36,7 +36,7 @@ public abstract class AbstractSlidingDoorBlock extends Block {
     private final BlockSetType blockSetType;
 
     public AbstractSlidingDoorBlock(BlockSetType type, Properties settings) {
-        super(settings.sound(type.soundType()));
+        super(settings.sound(type.blockSoundSet()));
         this.blockSetType = type;
         this.registerDefaultState((BlockState)((BlockState)((BlockState)((BlockState)((BlockState)((BlockState)this.stateDefinition.any()).setValue(FACING, Direction.NORTH)).setValue(OPEN, false)).setValue(HINGE, DoorHingeSide.LEFT)).setValue(POWERED, false)).setValue(HALF, DoubleBlockHalf.LOWER));
     }

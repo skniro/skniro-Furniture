@@ -208,7 +208,7 @@ public class KitchenSinkBlockEntity extends BlockEntity implements MenuProvider,
 
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registryLookup) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registryLookup) {
         return saveWithoutMetadata(registryLookup);
     }
 }

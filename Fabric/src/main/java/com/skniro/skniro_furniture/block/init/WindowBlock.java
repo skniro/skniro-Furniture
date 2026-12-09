@@ -44,7 +44,7 @@ public class WindowBlock extends HorizontalDirectionalBlock {
     private final BlockSetType blockSetType;
 
     public WindowBlock(Properties settings, BlockSetType blockSetType) {
-        super(settings.sound(blockSetType.soundType()));
+        super(settings.sound(blockSetType.blockSoundSet()));
         this.blockSetType = blockSetType;
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)

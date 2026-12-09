@@ -143,7 +143,7 @@ public class BookDeskBlockEntity extends BlockEntity implements Clearable, MenuP
     }
 
     void setCurrentPage(int currentPage) {
-        int i = Mth.clamp(currentPage, 0, this.pageCount - 1);
+        int i = Math.clamp(currentPage, 0, this.pageCount - 1);
         if (i != this.currentPage) {
             this.currentPage = i;
             this.setChanged();
@@ -190,7 +190,7 @@ public class BookDeskBlockEntity extends BlockEntity implements Clearable, MenuP
         super.loadAdditional(view);
         this.book = view.read("Book", ItemStack.CODEC).map((itemStack) -> this.resolveBook(itemStack, null)).orElse(ItemStack.EMPTY);
         this.pageCount = getPageCount(this.book);
-        this.currentPage = Mth.clamp(view.getIntOr("Page", 0), 0, this.pageCount - 1);
+        this.currentPage = Math.clamp(view.getIntOr("Page", 0), 0, this.pageCount - 1);
     }
 
     protected void saveAdditional(ValueOutput view) {

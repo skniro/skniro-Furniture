@@ -144,7 +144,7 @@ public abstract class AbstractFurnitureContainerBlockEntity extends BaseContaine
 
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registryLookup) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registryLookup) {
         return saveWithoutMetadata(registryLookup);
     }
 }

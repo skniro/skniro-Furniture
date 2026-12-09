@@ -90,7 +90,7 @@ public final class BannerDecorationHelper {
         }
         if (!world.isClientSide()) {
             apply(world, positions, AbstractBannerDecoratedBlockEntity::clearDecorations);
-            world.playSound(null, soundPos, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+            world.playSound(null, soundPos, SoundEvents.WOOL.placeSound().get().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
         }
         return true;
     }
