@@ -5,6 +5,7 @@ import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.sprite.SpriteGetter;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import org.jetbrains.annotations.Nullable;
 
@@ -34,7 +35,7 @@ public class BannerDecoratedBlockEntityRenderState extends BlockEntityRenderStat
         if (!this.decorated) {
             return;
         }
-        this.baseColor = 0xFF000000 | entity.getBaseColor().getTextureDiffuseColor();
+        this.baseColor = CommonColors.TEXTURE_TINT_COLORS.pick(entity.getBaseColor());
         this.baseSprite = sprites.get(Sheets.BANNER_PATTERN_BASE);
         for (BannerPatternLayers.Layer layer : entity.getPatterns().layers()) {
             if (this.layers.size() >= MAX_RENDERED_LAYERS) {
@@ -42,7 +43,7 @@ public class BannerDecoratedBlockEntityRenderState extends BlockEntityRenderStat
             }
             this.layers.add(new Layer(
                     sprites.get(Sheets.getBannerSprite(layer.pattern())),
-                    0xFF000000 | layer.color().getTextureDiffuseColor()));
+                    CommonColors.TEXTURE_TINT_COLORS.pick(layer.color())));
         }
     }
 }
