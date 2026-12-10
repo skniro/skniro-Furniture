@@ -2,6 +2,7 @@ package com.skniro.skniro_furniture.client.renderer;
 
 import com.skniro.skniro_furniture.item.FurnitureBannerItem;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
@@ -28,6 +29,6 @@ public record ItemBannerDecoration(int baseColor, BannerPatternLayers patterns) 
         if (color == null) {
             color = fallback;
         }
-        return new ItemBannerDecoration(0xFF000000 | color.getTextureDiffuseColor(), patterns);
+        return new ItemBannerDecoration(CommonColors.TEXTURE_TINT_COLORS.pick(color), patterns);
     }
 }

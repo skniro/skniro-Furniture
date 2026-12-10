@@ -27,7 +27,7 @@ import java.util.function.Supplier;
 import java.util.function.ToIntFunction;
 
 public class FurnitureBedroomBlocks {
-    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(BuiltInRegistries.BLOCK, Furniture.MOD_ID);
+    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(BuiltInRegistries.BLOCK.key(), Furniture.MOD_ID);
 
 
     public static final Supplier<Block> OAK_PLANKS_MIRROR = registerMirror("oak_planks_mirror");

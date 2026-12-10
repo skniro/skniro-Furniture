@@ -17,7 +17,7 @@ import java.util.function.Supplier;
 
 public class MapleEntityType {
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
-            DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, Furniture.MOD_ID);
+            DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE.key(), Furniture.MOD_ID);
 
     public static final Supplier<EntityType<ChairEntity>> CHAIR_ENTITY =
             ENTITY_TYPES.register("chair_entity", ()-> EntityType.Builder.of(ChairEntity::new, MobCategory.MISC)

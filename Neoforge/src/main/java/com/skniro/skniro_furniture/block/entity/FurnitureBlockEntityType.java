@@ -19,7 +19,7 @@ import java.util.function.Supplier;
 
 
 public class FurnitureBlockEntityType {
-    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, Furniture.MOD_ID);
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE.key(), Furniture.MOD_ID);
 
 
     public static final Supplier<BlockEntityType<DividerBlockEntity>> Divider_BLOCK_ENTITY =

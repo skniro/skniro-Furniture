@@ -1,10 +1,6 @@
 package com.skniro.skniro_furniture;
 
 import com.mojang.logging.LogUtils;
-import com.skniro.skniro_furniture.client.renderer.ChairRenderer;
-import com.skniro.skniro_furniture.client.renderer.CushinoRenderer;
-import com.skniro.skniro_furniture.entity.MapleEntityType;
-import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -12,9 +8,9 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
 import org.slf4j.Logger;
 
 // The value here should match an entry in the META-INF/mods.toml file
@@ -54,15 +50,14 @@ public class Furniture {
 
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
-            EntityRenderers.register(MapleEntityType.Cushion_ENTITY.get(), CushinoRenderer::new);
-            EntityRenderers.register(MapleEntityType.CHAIR_ENTITY.get(), ChairRenderer::new);
+
         }
     }
 
     @EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
     public static class ParticleFactoryRegistry {
         @SubscribeEvent
-        public static void onParticleFactoryRegistration(RegisterParticleProvidersEvent event) {
+        public static void onParticleFactoryRegistration(RegisterEvent event) {
         }
 
         @SubscribeEvent

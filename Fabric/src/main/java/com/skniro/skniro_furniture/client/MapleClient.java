@@ -1,22 +1,26 @@
 package com.skniro.skniro_furniture.client;
 
+import com.skniro.skniro_furniture.Furniture;
 import com.skniro.skniro_furniture.block.FurnitureKitchenBlocks;
 import com.skniro.skniro_furniture.block.MapleFurnitureBlocks;
 import com.skniro.skniro_furniture.block.entity.FurnitureBlockEntityType;
 import com.skniro.skniro_furniture.block.renderer.*;
 import com.skniro.skniro_furniture.client.gui.screen.KitchenSinkBlockScreen;
-import com.skniro.skniro_furniture.client.renderer.ChairRenderer;
-import com.skniro.skniro_furniture.client.renderer.CushinoRenderer;
-import com.skniro.skniro_furniture.client.renderer.SofaRenderer;
+import com.skniro.skniro_furniture.client.renderer.*;
 import com.skniro.skniro_furniture.entity.MapleEntityType;
 import com.skniro.skniro_furniture.screen.FurnitureScreenHandlerType;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
+import net.minecraft.resources.Identifier;
 
 @Environment(EnvType.CLIENT)
 public class MapleClient implements ClientModInitializer {
@@ -415,7 +419,7 @@ public class MapleClient implements ClientModInitializer {
 
 
 
-        MenuScreens.register(FurnitureScreenHandlerType.Kitchen_Sink_Block_Screen_Handler, KitchenSinkBlockScreen::new);
+        MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?,?>>) BuiltInClientRegistries.MENU_SCREEN, FurnitureScreenHandlerType.Kitchen_Sink_Block_Screen_Handler, KitchenSinkBlockScreen::new);
         registerClientEntityRenderer();
         registerClientParticle();
     }
@@ -423,20 +427,24 @@ public class MapleClient implements ClientModInitializer {
 
     @Environment(EnvType.CLIENT)
     public static void registerClientEntityRenderer() {
-        EntityRendererRegistry.register(MapleEntityType.CHAIR_ENTITY, ChairRenderer::new);
-        EntityRendererRegistry.register(MapleEntityType.Cushion_ENTITY, CushinoRenderer::new);
-        EntityRendererRegistry.register(MapleEntityType.SOFA_ENTITY, SofaRenderer::new);
-        BlockEntityRenderers.register(FurnitureBlockEntityType.Cabinet_BLOCK_ENTITY, CabinetBlockEntityRenderer::new);
-        BlockEntityRenderers.register(FurnitureBlockEntityType.OVEN_BLOCK_ENTITY, OvenBlockEntityRenderer::new);
-        BlockEntityRenderers.register(FurnitureBlockEntityType.Kitchen_Sink_BLOCK_ENTITY, KitchenSinkBlockEntityRenderer::new);
-        BlockEntityRenderers.register(FurnitureBlockEntityType.Plate_BLOCK_ENTITY, PlateBlockEntityRenderer::new);
-        BlockEntityRenderers.register(FurnitureBlockEntityType.GLASS_TABLE_BLOCK_ENTITY, GlassTableBlockEntityRenderer::new);
-        BlockEntityRenderers.register(FurnitureBlockEntityType.BOOK_DESK_BLOCK_ENTITY, BookDeskBlockEntityRenderer::new);
-        BlockEntityRenderers.register(FurnitureBlockEntityType.Bed_BLOCK_ENTITY, FurnitureBedBlockEntityRenderer::new);
-        BlockEntityRenderers.register(FurnitureBlockEntityType.Mirror_BLOCK_ENTITY, MirrorBlockEntityRenderer::new);
-        BlockEntityRenderers.register(FurnitureBlockEntityType.Divider_BLOCK_ENTITY, DividerBlockEntityRenderer::new);
-        BlockEntityRenderers.register(FurnitureBlockEntityType.Cushion_BLOCK_ENTITY, CushionBlockEntityRenderer::new);
-        BlockEntityRenderers.register(FurnitureBlockEntityType.CoffeeChair_BLOCK_ENTITY, CoffeeChairBlockEntityRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, MapleEntityType.CHAIR_ENTITY, ChairRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, MapleEntityType.Cushion_ENTITY, CushinoRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, MapleEntityType.SOFA_ENTITY, SofaRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?,?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, FurnitureBlockEntityType.Cabinet_BLOCK_ENTITY, CabinetBlockEntityRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?,?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, FurnitureBlockEntityType.OVEN_BLOCK_ENTITY, OvenBlockEntityRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?,?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, FurnitureBlockEntityType.Kitchen_Sink_BLOCK_ENTITY, KitchenSinkBlockEntityRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?,?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, FurnitureBlockEntityType.Plate_BLOCK_ENTITY, PlateBlockEntityRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?,?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, FurnitureBlockEntityType.GLASS_TABLE_BLOCK_ENTITY, GlassTableBlockEntityRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?,?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, FurnitureBlockEntityType.BOOK_DESK_BLOCK_ENTITY, BookDeskBlockEntityRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?,?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, FurnitureBlockEntityType.Bed_BLOCK_ENTITY, FurnitureBedBlockEntityRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?,?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, FurnitureBlockEntityType.Mirror_BLOCK_ENTITY, MirrorBlockEntityRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?,?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, FurnitureBlockEntityType.Divider_BLOCK_ENTITY, DividerBlockEntityRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?,?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, FurnitureBlockEntityType.Cushion_BLOCK_ENTITY, CushionBlockEntityRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?,?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, FurnitureBlockEntityType.CoffeeChair_BLOCK_ENTITY, CoffeeChairBlockEntityRenderer::new);
+        Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, Identifier.fromNamespaceAndPath(Furniture.MOD_ID, "divider_banner"), DividerBannerSpecialRenderer.Unbaked.MAP_CODEC);
+        Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, Identifier.fromNamespaceAndPath(Furniture.MOD_ID, "bed_sheet"), BedSheetSpecialRenderer.Unbaked.MAP_CODEC);
+        Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, Identifier.fromNamespaceAndPath(Furniture.MOD_ID, "cushion_surface"), CushionSurfaceSpecialRenderer.Unbaked.MAP_CODEC);
+        Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, Identifier.fromNamespaceAndPath(Furniture.MOD_ID, "coffee_chair_surface"), CoffeeChairSurfaceSpecialRenderer.Unbaked.MAP_CODEC);
     }
 
     @Environment(EnvType.CLIENT)

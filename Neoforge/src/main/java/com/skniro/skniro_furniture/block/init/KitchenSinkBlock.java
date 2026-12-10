@@ -68,7 +68,7 @@ public class KitchenSinkBlock extends BaseEntityBlock {
         if (!world.isClientSide()) {
             BlockEntity entity = world.getBlockEntity(pos);
             if (entity instanceof KitchenSinkBlockEntity BlockEntity) {
-                ((ServerPlayer) player).openMenu(new SimpleMenuProvider(BlockEntity, Component.translatable(FurnitureStrings.Kitchen_Sink)), pos);
+                ((ServerPlayer) player).openMenu(new SimpleMenuProvider(BlockEntity, Component.translatable(FurnitureStrings.Kitchen_Sink)));
             }
         }
 

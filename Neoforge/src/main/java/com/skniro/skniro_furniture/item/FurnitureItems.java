@@ -13,7 +13,7 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class FurnitureItems {
-    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(BuiltInRegistries.ITEM, Furniture.MOD_ID);
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(BuiltInRegistries.ITEM.key(), Furniture.MOD_ID);
 
     public static <B extends Item> Supplier<Item> register(String name, Function<Item.Properties, ? extends B> func) {
         return ITEMS.register(name, () -> {

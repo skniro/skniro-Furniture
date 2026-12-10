@@ -24,7 +24,7 @@ import java.util.function.Supplier;
 import java.util.function.ToIntFunction;
 
 public class FurnitureLivingroomBlocks {
-    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(BuiltInRegistries.BLOCK, Furniture.MOD_ID);
+    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(BuiltInRegistries.BLOCK.key(), Furniture.MOD_ID);
 
     //Sofa Blocks
     public static final Supplier<Block> Sofa_WHITE = registerBlock("white_sofa", SofaBlock::new, (BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.white()).noOcclusion()));

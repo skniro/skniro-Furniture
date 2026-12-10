@@ -41,8 +41,7 @@ public class LoomScreenMixin {
     }
 
     @Inject(method = "extractBackground", at = @At("RETURN"))
-    private void skniroFurniture$renderDividerPreview(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-                                                      float partialTick, CallbackInfo ci) {
+    private void skniroFurniture$renderDividerPreview(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         ItemStack preview = this.skniroFurniture$previewStack();
         if (!(preview.getItem() instanceof BannerItem banner) || !(banner.getBlock() instanceof BannerDecoratedBlock)) {
             return;

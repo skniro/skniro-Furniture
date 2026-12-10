@@ -7,7 +7,6 @@
     "BannerItemMixin"
   ],
   "client": [
-    "SpecialModelRenderersMixin",
     "LoomScreenMixin",
     "AbstractContainerScreenAccessor"
   ],

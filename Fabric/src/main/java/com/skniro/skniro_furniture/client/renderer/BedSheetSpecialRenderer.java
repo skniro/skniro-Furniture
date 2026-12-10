@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.sprite.SpriteGetter;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import org.joml.Vector3f;
@@ -60,7 +61,7 @@ public class BedSheetSpecialRenderer implements SpecialModelRenderer<ItemBannerD
         for (int i = 0; i < decoration.patterns().layers().size(); i++) {
             BannerPatternLayers.Layer layer = decoration.patterns().layers().get(i);
             TextureAtlasSprite sprite = this.sprites.get(Sheets.getBannerSprite(layer.pattern()));
-            int color = 0xFF000000 | layer.color().getTextureDiffuseColor();
+            int color = CommonColors.TEXTURE_TINT_COLORS.pick(layer.color());
             float y = SHEET_Y + (i + 1) * LAYER_STEP;
             collector.order(2 + i).submitCustomGeometry(poseStack, renderType, (pose, consumer) ->
                     drawSheet(pose, consumer, sprite, color, y, light));
@@ -105,7 +106,7 @@ public class BedSheetSpecialRenderer implements SpecialModelRenderer<ItemBannerD
         }
 
         @Override
-        public SpecialModelRenderer<ItemBannerDecoration> bake(SpecialModelRenderer.BakingContext context) {
+        public SpecialModelRenderer<ItemBannerDecoration> bake(BakingContext context) {
             return new BedSheetSpecialRenderer(context.sprites());
         }
     }

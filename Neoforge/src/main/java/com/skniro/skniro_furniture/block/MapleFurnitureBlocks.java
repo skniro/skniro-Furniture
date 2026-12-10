@@ -30,7 +30,7 @@ import java.util.function.Supplier;
 import java.util.function.ToIntFunction;
 
 public class MapleFurnitureBlocks {
-    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(BuiltInRegistries.BLOCK, Furniture.MOD_ID);
+    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(BuiltInRegistries.BLOCK.key(), Furniture.MOD_ID);
 
     // OAK Cushion Blocks
     public static final Supplier<Block> CUSHION_OAK_WHITE = registerBlock("oak_white_cushion", CushionBlock::new, (BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)));

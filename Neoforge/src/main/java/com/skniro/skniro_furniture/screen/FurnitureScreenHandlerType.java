@@ -13,7 +13,7 @@ import java.util.function.Supplier;
 
 public class FurnitureScreenHandlerType<T extends AbstractContainerMenu>{
     public static final DeferredRegister<MenuType<?>> MENUS =
-            DeferredRegister.create(BuiltInRegistries.MENU, Furniture.MOD_ID);
+            DeferredRegister.create(BuiltInRegistries.MENU.key(), Furniture.MOD_ID);
 
 
     public static final Supplier<MenuType<KitchenSinkBlockScreenHandler>> Kitchen_Sink_Block_Screen_Handler =

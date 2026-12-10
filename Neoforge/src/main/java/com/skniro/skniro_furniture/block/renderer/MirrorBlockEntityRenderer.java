@@ -10,7 +10,9 @@ import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.api.commands.CommandEncoder;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.device.GpuDevice;
+import com.mojang.renderpearl.api.pipeline.RenderPassLayout;
 import com.mojang.renderpearl.api.textures.FilterMode;
+import com.mojang.renderpearl.api.textures.GpuSampler;
 import com.mojang.renderpearl.api.textures.GpuTexture;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
 import com.skniro.skniro_furniture.Furniture;
@@ -37,13 +39,11 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.client.renderer.texture.AbstractTexture;
-import net.minecraft.client.renderer.texture.DynamicTexture;
-import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.renderer.texture.TextureManager;
+import net.minecraft.client.renderer.texture.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -62,6 +62,8 @@ import org.joml.Matrix4fStack;
 import org.joml.Quaternionf;
 import org.joml.Vector4f;
 
+import java.io.IOException;
+import java.nio.file.Path;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -105,7 +107,7 @@ public class MirrorBlockEntityRenderer implements BlockEntityRenderer<MirrorBloc
     private static final Identifier SHEEN_TEXTURE_ID =
             Identifier.fromNamespaceAndPath(Furniture.MOD_ID, "dynamic/mirror_glass_sheen");
     @Nullable
-    private static DynamicTexture sheenTexture;
+    private static TextureResources sheenTexture;
 
     private static final Map<Long, MirrorSlot> SLOT_CACHE = new LinkedHashMap<>(16, 0.75F, true);
     private static long currentFrame = 0L;
@@ -413,13 +415,14 @@ public class MirrorBlockEntityRenderer implements BlockEntityRenderer<MirrorBloc
             mv.mul(viewRot);
 
             FeatureRenderDispatcher dispatcher = Minecraft.getInstance().gameRenderer.featureRenderDispatcher();
+            final RenderPassLayout MIRROR_PASS_LAYOUT =
+                    RenderPassLayout.simple("Mirror reflection", GpuFormat.RGBA8_UNORM, GpuFormat.D32_FLOAT);
             try (FeatureRenderDispatcher.PreparedFrame prepared = dispatcher.prepareFrame(storage);
                  RenderPass renderPass = encoder.createRenderPass(
                          () -> "Mirror reflection",
+                         MIRROR_PASS_LAYOUT,
                          slot.colorTextureView,
-                         Optional.empty(),
-                         slot.depthTextureView,
-                         OptionalDouble.empty())) {
+                         slot.depthTextureView)) {
                 RenderSystem.bindDefaultUniforms(renderPass);
                 FeatureRenderDispatcher.renderAllFeatures(renderPass, prepared);
             }
@@ -549,36 +552,72 @@ public class MirrorBlockEntityRenderer implements BlockEntityRenderer<MirrorBloc
                 .setNormal(pose, normalX, 0.0F, normalZ);
     }
 
+    private static boolean sheenRegistered = false;
+
     private static void ensureSheenTextureRegistered() {
-        if (sheenTexture != null && sheenTexture.getTexture() != null && !sheenTexture.getTexture().isClosed()) {
+        if (sheenRegistered) {
             return;
         }
-        NativeImage image = new NativeImage(24, 56, false);
-        for (int y = 0; y < 56; y++) {
-            for (int x = 0; x < 24; x++) {
-                boolean border = x == 0 || x == 23 || y == 0 || y == 55;
-                int diag1 = x + y;
-                boolean glint1 = (diag1 >= 8 && diag1 <= 10) || diag1 == 13;
-                int diag2 = (23 - x) + (55 - y);
-                boolean glint2 = (diag2 >= 7 && diag2 <= 8);
+        sheenRegistered = true;
+        Minecraft.getInstance().getTextureManager()
+                .registerProvider(SHEEN_TEXTURE_ID, new SheenTextureProvider());
+    }
 
-                int argb;
-                if (border) {
-                    // Subtle inner edge bevel shadow along the wooden frame
-                    argb = 0x30101820;
-                } else if (glint1 && y < 18) {
-                    argb = 0x2EEAF6FF;
-                } else if (glint2 && y > 38) {
-                    argb = 0x24EAF6FF;
-                } else {
-                    // Very faint cool glass sheen
-                    argb = 0x0CDAEAF6;
+    private record SheenTextureProvider()
+            implements TextureProvider<TextureProvider.IntermediaryResources, TextureResources> {
+        private static final TextureProvider.IntermediaryResources EMPTY = () -> {};
+
+        @Override
+        public TextureProvider.IntermediaryResources prepareState(ResourceManager resourceManager, Identifier id) {
+            return EMPTY;
+        }
+
+        @Override
+        public TextureProvider.IntermediaryResources missingState() {
+            return EMPTY;
+        }
+
+        @Override
+        public TextureResources createTexture(TextureProvider.IntermediaryResources state, Identifier id) {
+            NativeImage image = new NativeImage(24, 56, false);
+            for (int y = 0; y < 56; y++) {
+                for (int x = 0; x < 24; x++) {
+                    boolean border = x == 0 || x == 23 || y == 0 || y == 55;
+                    int diag1 = x + y;
+                    boolean glint1 = (diag1 >= 8 && diag1 <= 10) || diag1 == 13;
+                    int diag2 = (23 - x) + (55 - y);
+                    boolean glint2 = (diag2 >= 7 && diag2 <= 8);
+
+                    int argb;
+                    if (border) {
+                        argb = 0x30101820;
+                    } else if (glint1 && y < 18) {
+                        argb = 0x2EEAF6FF;
+                    } else if (glint2 && y > 38) {
+                        argb = 0x24EAF6FF;
+                    } else {
+                        argb = 0x0CDAEAF6;
+                    }
+                    image.setPixel(x, y, argb);
                 }
-                image.setPixel(x, y, argb);
+            }
+            GpuSampler sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST);
+            try {
+                return TextureResources.from2dImage(() -> "Mirror glass sheen", image, sampler);
+            } finally {
+                image.close();
             }
         }
-        sheenTexture = new DynamicTexture(() -> "Mirror glass sheen", image);
-        Minecraft.getInstance().getTextureManager().register(SHEEN_TEXTURE_ID, sheenTexture);
+
+        @Override
+        public void dumpContents(Identifier id, Path outputDirectory, TextureResources texture) {
+            texture.dumpContents(id, outputDirectory);
+        }
+
+        @Override
+        public void releaseTexture(TextureResources texture) {
+            texture.close();
+        }
     }
 
     @Nullable
@@ -655,13 +694,14 @@ public class MirrorBlockEntityRenderer implements BlockEntityRenderer<MirrorBloc
         }
     }
 
-    private static final class MirrorSlot extends AbstractTexture {
+    private static final class MirrorSlot implements TextureProvider, AutoCloseable, TextureHandle {
         final Identifier textureId;
         final GpuTexture colorTexture;
         final GpuTextureView colorTextureView;
         final GpuTexture depthTexture;
         final GpuTextureView depthTextureView;
         final ProjectionMatrixBuffer projectionBuffer;
+        private static final TextureProvider.IntermediaryResources EMPTY = () -> {};
         long lastUsedFrame = -1L;
         private boolean closed = false;
 
@@ -681,13 +721,12 @@ public class MirrorBlockEntityRenderer implements BlockEntityRenderer<MirrorBloc
                     TEXTURE_WIDTH, TEXTURE_HEIGHT, 1, 1);
             this.depthTextureView = device.createTextureView(this.depthTexture);
 
-            this.texture = this.colorTexture;
-            this.textureView = this.colorTextureView;
-            this.sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST);
+/*            this.texture = this.colorTexture;
+            this.textureView = this.colorTextureView;*/
             this.projectionBuffer = new ProjectionMatrixBuffer("Mirror projection " + suffix);
 
             TextureManager textureManager = Minecraft.getInstance().getTextureManager();
-            textureManager.register(this.textureId, this);
+            textureManager.registerProvider(this.textureId, this);
         }
 
         boolean isClosed() {
@@ -700,13 +739,46 @@ public class MirrorBlockEntityRenderer implements BlockEntityRenderer<MirrorBloc
                 return;
             }
             this.closed = true;
-            this.texture = null;
-            this.textureView = null;
             this.colorTextureView.close();
             this.colorTexture.close();
             this.depthTextureView.close();
             this.depthTexture.close();
             this.projectionBuffer.close();
+        }
+
+        @Override
+        public TextureProvider.IntermediaryResources prepareState(ResourceManager resourceManager, Identifier id) {
+            return EMPTY;
+        }
+
+        @Override
+        public TextureProvider.IntermediaryResources missingState() {
+            return EMPTY;
+        }
+
+        @Override
+        public MirrorSlot createTexture(TextureProvider.IntermediaryResources state, Identifier id) {
+            return this;
+        }
+
+        @Override
+        public void dumpContents(Identifier identifier, Path path, TextureHandle textureHandle) {
+
+        }
+
+        @Override
+        public void releaseTexture(TextureHandle textureHandle) {
+            this.close();
+        }
+
+        @Override
+        public GpuTextureView textureView() {
+            return this.colorTextureView;
+        }
+
+        @Override
+        public GpuSampler sampler() {
+            return RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST);
         }
     }
 }

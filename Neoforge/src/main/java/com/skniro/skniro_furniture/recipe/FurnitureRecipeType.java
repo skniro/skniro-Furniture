@@ -12,9 +12,9 @@ import java.util.function.Supplier;
 
 public interface FurnitureRecipeType<T extends Recipe<?>> {
     public static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS =
-            DeferredRegister.create(BuiltInRegistries.RECIPE_SERIALIZER, Furniture.MOD_ID);
+            DeferredRegister.create(BuiltInRegistries.RECIPE_SERIALIZER.key(), Furniture.MOD_ID);
     public static final DeferredRegister<RecipeType<?>> TYPES =
-            DeferredRegister.create(BuiltInRegistries.RECIPE_TYPE, Furniture.MOD_ID);
+            DeferredRegister.create(BuiltInRegistries.RECIPE_TYPE.key(), Furniture.MOD_ID);
 
     public static final Supplier<RecipeSerializer<KitchenSinkRecipe>> Kitchen_Sink_SERIALIZER = SERIALIZERS.register("kitchen_sink", ()-> KitchenSinkRecipe.SERIALIZER);
     public static final Supplier<RecipeType<KitchenSinkRecipe>> Kitchen_Sink_TYPE = TYPES.register(
