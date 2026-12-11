@@ -9,10 +9,9 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.sprite.SpriteGetter;
-import net.minecraft.core.component.DataComponents;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
@@ -70,7 +69,7 @@ public class DividerBannerSpecialRenderer implements SpecialModelRenderer<ItemBa
         for (int i = 0; i < patterns.layers().size(); i++) {
             BannerPatternLayers.Layer layer = patterns.layers().get(i);
             TextureAtlasSprite sprite = this.sprites.get(Sheets.getBannerSprite(layer.pattern()));
-            int color = 0xFF000000 | layer.color().getTextureDiffuseColor();
+            int color = CommonColors.TEXTURE_TINT_COLORS.pick(layer.color());
             submitFace(poseStack, collector, sprite, color, CLOTH_Z - FACE_OFFSET - (i + 1) * LAYER_STEP,
                     -1.0F, light, overlay, 2 + i);
             submitFace(poseStack, collector, sprite, color, CLOTH_Z + FACE_OFFSET + (i + 1) * LAYER_STEP,
@@ -127,7 +126,7 @@ public class DividerBannerSpecialRenderer implements SpecialModelRenderer<ItemBa
         }
 
         @Override
-        public SpecialModelRenderer<ItemBannerDecoration> bake(SpecialModelRenderer.BakingContext context) {
+        public SpecialModelRenderer<ItemBannerDecoration> bake(BakingContext context) {
             return new DividerBannerSpecialRenderer(context.sprites(), this.baseColor);
         }
     }

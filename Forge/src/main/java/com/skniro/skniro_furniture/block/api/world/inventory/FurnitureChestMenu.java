@@ -79,7 +79,7 @@ public class FurnitureChestMenu extends AbstractContainerMenu {
     private void addChestGrid(Container container, int left, int top) {
         for (int $$3 = 0; $$3 < this.containerRows; ++$$3) {
             for (int $$4 = 0; $$4 < 9; ++$$4) {
-                this.addSlot(new Slot(container, $$4 + $$3 * 9, left + $$4 * 18, top + $$3 * 18));
+                this.addSlot(new Slot(container, $$4 + $$3 * 9, left + $$4 * 18, top + $$3 * 18, Slot.Section.CONTAINER));
             }
         }
 

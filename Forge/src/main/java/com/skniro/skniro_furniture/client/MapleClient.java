@@ -6,19 +6,39 @@ import com.skniro.skniro_furniture.block.MapleFurnitureBlocks;
 import com.skniro.skniro_furniture.block.entity.FurnitureBlockEntityType;
 import com.skniro.skniro_furniture.block.renderer.*;
 import com.skniro.skniro_furniture.client.gui.screen.KitchenSinkBlockScreen;
-import com.skniro.skniro_furniture.client.renderer.ChairRenderer;
-import com.skniro.skniro_furniture.client.renderer.CushinoRenderer;
-import com.skniro.skniro_furniture.client.renderer.SofaRenderer;
+import com.skniro.skniro_furniture.client.renderer.*;
 import com.skniro.skniro_furniture.entity.MapleEntityType;
 import com.skniro.skniro_furniture.screen.FurnitureScreenHandlerType;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.MenuAccess;
+import net.minecraft.client.particle.ParticleProvider;
+import net.minecraft.client.particle.ParticleResources;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.core.Registry;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.registries.RegisterEvent;
+
+import java.util.Objects;
 
 @Mod.EventBusSubscriber(modid = Furniture.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class MapleClient {
@@ -417,29 +437,61 @@ public class MapleClient {
         ModItemBlockRenderTypes.setRenderLayer(MapleFurnitureBlocks.PaleOak_Wood_Glass_Table.get(), renderLayer4);
         ModItemBlockRenderTypes.setRenderLayer(MapleFurnitureBlocks.PaleOak_Plank_Glass_Table.get(), renderLayer4);
 
-        MenuScreens.register(FurnitureScreenHandlerType.Kitchen_Sink_Block_Screen_Handler.get(), KitchenSinkBlockScreen::new);
-        registerClientEntityRenderer();
         registerClientParticle();
     }
 
-    public static void registerClientEntityRenderer() {
-        EntityRenderers.register(MapleEntityType.CHAIR_ENTITY.get(), ChairRenderer::new);
-        EntityRenderers.register(MapleEntityType.Cushion_ENTITY.get(), CushinoRenderer::new);
-        EntityRenderers.register(MapleEntityType.SOFA_ENTITY.get(), SofaRenderer::new);
-        BlockEntityRenderers.register(FurnitureBlockEntityType.Cabinet_BLOCK_ENTITY.get(), CabinetBlockEntityRenderer::new);
-        BlockEntityRenderers.register(FurnitureBlockEntityType.OVEN_BLOCK_ENTITY.get(), OvenBlockEntityRenderer::new);
-        BlockEntityRenderers.register(FurnitureBlockEntityType.Kitchen_Sink_BLOCK_ENTITY.get(), KitchenSinkBlockEntityRenderer::new);
-        BlockEntityRenderers.register(FurnitureBlockEntityType.Plate_BLOCK_ENTITY.get(), PlateBlockEntityRenderer::new);
-        BlockEntityRenderers.register(FurnitureBlockEntityType.GLASS_TABLE_BLOCK_ENTITY.get(), GlassTableBlockEntityRenderer::new);
-        BlockEntityRenderers.register(FurnitureBlockEntityType.BOOK_DESK_BLOCK_ENTITY.get(), BookDeskBlockEntityRenderer::new);
-        BlockEntityRenderers.register(FurnitureBlockEntityType.Bed_BLOCK_ENTITY.get(), FurnitureBedBlockEntityRenderer::new);
-        BlockEntityRenderers.register(FurnitureBlockEntityType.Mirror_BLOCK_ENTITY.get(), MirrorBlockEntityRenderer::new);
-        BlockEntityRenderers.register(FurnitureBlockEntityType.Divider_BLOCK_ENTITY.get(), DividerBlockEntityRenderer::new);
-        BlockEntityRenderers.register(FurnitureBlockEntityType.Cushion_BLOCK_ENTITY.get(), CushionBlockEntityRenderer::new);
-        BlockEntityRenderers.register(FurnitureBlockEntityType.CoffeeChair_BLOCK_ENTITY.get(), CoffeeChairBlockEntityRenderer::new);
+    @SubscribeEvent
+    public static void registerClientEntityRenderer(RegisterEvent event) {
+        event.register(ClientRegistries.ENTITY_RENDERER, helper -> {
+            registerEntity(helper, MapleEntityType.CHAIR_ENTITY.get(), ChairRenderer::new);
+            registerEntity(helper, MapleEntityType.Cushion_ENTITY.get(), CushinoRenderer::new);
+            registerEntity(helper, MapleEntityType.SOFA_ENTITY.get(), SofaRenderer::new);
+        });
+
+        event.register(ClientRegistries.BLOCK_ENTITY_RENDERER, helper -> {
+            registerBlockEntity(helper, FurnitureBlockEntityType.Cabinet_BLOCK_ENTITY.get(), CabinetBlockEntityRenderer::new);
+            registerBlockEntity(helper, FurnitureBlockEntityType.OVEN_BLOCK_ENTITY.get(), OvenBlockEntityRenderer::new);
+            registerBlockEntity(helper, FurnitureBlockEntityType.Kitchen_Sink_BLOCK_ENTITY.get(), KitchenSinkBlockEntityRenderer::new);
+            registerBlockEntity(helper, FurnitureBlockEntityType.Plate_BLOCK_ENTITY.get(), PlateBlockEntityRenderer::new);
+            registerBlockEntity(helper, FurnitureBlockEntityType.GLASS_TABLE_BLOCK_ENTITY.get(), GlassTableBlockEntityRenderer::new);
+            registerBlockEntity(helper, FurnitureBlockEntityType.BOOK_DESK_BLOCK_ENTITY.get(), BookDeskBlockEntityRenderer::new);
+            registerBlockEntity(helper, FurnitureBlockEntityType.Bed_BLOCK_ENTITY.get(), FurnitureBedBlockEntityRenderer::new);
+            registerBlockEntity(helper, FurnitureBlockEntityType.Mirror_BLOCK_ENTITY.get(), MirrorBlockEntityRenderer::new);
+            registerBlockEntity(helper, FurnitureBlockEntityType.Divider_BLOCK_ENTITY.get(), DividerBlockEntityRenderer::new);
+            registerBlockEntity(helper, FurnitureBlockEntityType.Cushion_BLOCK_ENTITY.get(), CushionBlockEntityRenderer::new);
+            registerBlockEntity(helper, FurnitureBlockEntityType.CoffeeChair_BLOCK_ENTITY.get(), CoffeeChairBlockEntityRenderer::new);
+        });
+
+        event.register(ClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, helper -> {
+            helper.register(Identifier.fromNamespaceAndPath(Furniture.MOD_ID, "divider_banner"),
+                    DividerBannerSpecialRenderer.Unbaked.MAP_CODEC);
+            helper.register(Identifier.fromNamespaceAndPath(Furniture.MOD_ID, "bed_sheet"),
+                    BedSheetSpecialRenderer.Unbaked.MAP_CODEC);
+            helper.register(Identifier.fromNamespaceAndPath(Furniture.MOD_ID, "cushion_surface"),
+                    CushionSurfaceSpecialRenderer.Unbaked.MAP_CODEC);
+            helper.register(Identifier.fromNamespaceAndPath(Furniture.MOD_ID, "coffee_chair_surface"),
+                    CoffeeChairSurfaceSpecialRenderer.Unbaked.MAP_CODEC);
+        });
+
+        event.register(ClientRegistries.MENU_SCREEN, helper -> {
+            registerMenuScreen(helper, FurnitureScreenHandlerType.Kitchen_Sink_Block_Screen_Handler.get(), KitchenSinkBlockScreen::new);
+        });
+    }
+
+
+    private static <T extends Entity> void registerEntity(RegisterEvent.RegisterHelper<EntityRendererProvider<?>> helper, EntityType<T> type, EntityRendererProvider<T> provider) {
+        helper.register(Objects.requireNonNull(BuiltInRegistries.ENTITY_TYPE.getKey(type)), provider);
+    }
+
+    private static <T extends BlockEntity, S extends BlockEntityRenderState> void registerBlockEntity(RegisterEvent.RegisterHelper<BlockEntityRendererProvider<?, ?>> helper, BlockEntityType<T> type, BlockEntityRendererProvider<T, S> provider) {
+        helper.register(Objects.requireNonNull(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type)), provider);
     }
 
     public static void registerClientParticle() {
+    }
+
+    private static <M extends AbstractContainerMenu, U extends Screen & MenuAccess<M>> void registerMenuScreen(RegisterEvent.RegisterHelper<MenuScreens.ScreenConstructor<?, ?>> helper, MenuType<M> type, MenuScreens.ScreenConstructor<M, U> constructor) {
+        helper.register(Objects.requireNonNull(BuiltInRegistries.MENU.getKey(type)), constructor);
     }
 
 }

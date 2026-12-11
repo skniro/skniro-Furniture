@@ -10,7 +10,6 @@ import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.api.commands.CommandEncoder;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.device.GpuDevice;
-import com.mojang.renderpearl.api.pipeline.RenderPassLayout;
 import com.mojang.renderpearl.api.textures.FilterMode;
 import com.mojang.renderpearl.api.textures.GpuSampler;
 import com.mojang.renderpearl.api.textures.GpuTexture;
@@ -23,6 +22,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.ProjectionMatrixBuffer;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.SubmitNodeStorage;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
@@ -130,6 +130,12 @@ public class MirrorBlockEntityRenderer implements BlockEntityRenderer<MirrorBloc
     @Override
     public int getViewDistance() {
         return 32;
+    }
+
+    @Override
+    public AABB getRenderBoundingBox(MirrorBlockEntity blockEntity) {
+        BlockPos pos = blockEntity.getBlockPos();
+        return new AABB(pos.getX(), pos.getY(), pos.getZ(), pos.getX() + 1.0D, pos.getY() + 2.0D, pos.getZ() + 1.0D);
     }
 
     @Override
@@ -415,12 +421,10 @@ public class MirrorBlockEntityRenderer implements BlockEntityRenderer<MirrorBloc
             mv.mul(viewRot);
 
             FeatureRenderDispatcher dispatcher = Minecraft.getInstance().gameRenderer.featureRenderDispatcher();
-            final RenderPassLayout MIRROR_PASS_LAYOUT =
-                    RenderPassLayout.simple("Mirror reflection", GpuFormat.RGBA8_UNORM, GpuFormat.D32_FLOAT);
             try (FeatureRenderDispatcher.PreparedFrame prepared = dispatcher.prepareFrame(storage);
                  RenderPass renderPass = encoder.createRenderPass(
                          () -> "Mirror reflection",
-                         MIRROR_PASS_LAYOUT,
+                         RenderPassLayouts.COLOR_DEPTH,
                          slot.colorTextureView,
                          slot.depthTextureView)) {
                 RenderSystem.bindDefaultUniforms(renderPass);

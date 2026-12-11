@@ -8,6 +8,7 @@ import com.skniro.skniro_furniture.recipe.KitchenSinkRecipeInput;
 import com.skniro.skniro_furniture.screen.KitchenSinkBlockScreenHandler;
 import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -202,6 +203,10 @@ public class KitchenSinkBlockEntity extends BlockEntity implements MenuProvider,
     return ClientboundBlockEntityDataPacket.create(this);
 }
 
+    @Override
+    public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+        buffer.writeBlockPos(this.worldPosition);
+    }
 
     @Override
     public CompoundTag getUpdateTag(HolderGetter.Provider registryLookup) {

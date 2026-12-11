@@ -9,6 +9,7 @@ import com.skniro.skniro_furniture.client.gui.screen.KitchenSinkBlockScreen;
 import com.skniro.skniro_furniture.client.renderer.*;
 import com.skniro.skniro_furniture.entity.MapleEntityType;
 import com.skniro.skniro_furniture.screen.FurnitureScreenHandlerType;
+import com.skniro.skniro_furniture.screen.KitchenSinkBlockScreenHandler;
 import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.Screen;
@@ -31,6 +32,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
+
+import java.util.Objects;
 
 @EventBusSubscriber(modid = Furniture.MOD_ID, value = Dist.CLIENT)
 public class MapleClient {
@@ -467,11 +470,11 @@ public class MapleClient {
     }
 
     private static <T extends Entity> void registerEntity(RegisterEvent.RegisterHelper<EntityRendererProvider<?>> helper, EntityType<T> type, EntityRendererProvider<T> provider) {
-        helper.register(BuiltInRegistries.ENTITY_TYPE.getKey(type), provider);
+        helper.register(Objects.requireNonNull(BuiltInRegistries.ENTITY_TYPE.getKey(type)), provider);
     }
 
     private static <T extends BlockEntity, S extends BlockEntityRenderState> void registerBlockEntity(RegisterEvent.RegisterHelper<BlockEntityRendererProvider<?, ?>> helper, BlockEntityType<T> type, BlockEntityRendererProvider<T, S> provider) {
-        helper.register(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), provider);
+        helper.register(Objects.requireNonNull(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type)), provider);
     }
 
     public static void registerClientParticle() {
@@ -485,6 +488,6 @@ public class MapleClient {
     }
 
     private static <M extends AbstractContainerMenu, U extends Screen & MenuAccess<M>> void registerMenuScreen(RegisterEvent.RegisterHelper<MenuScreens.ScreenConstructor<?, ?>> helper, MenuType<M> type, MenuScreens.ScreenConstructor<M, U> constructor) {
-        helper.register(BuiltInRegistries.MENU.getKey(type), constructor);
+        helper.register(Objects.requireNonNull(BuiltInRegistries.MENU.getKey(type)), constructor);
     }
 }

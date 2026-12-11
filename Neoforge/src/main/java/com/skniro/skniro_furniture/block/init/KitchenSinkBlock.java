@@ -1,15 +1,21 @@
 package com.skniro.skniro_furniture.block.init;
 
+import com.skniro.skniro_furniture.block.entity.BedsideCabinetBlockEntity;
 import com.skniro.skniro_furniture.block.entity.FurnitureBlockEntityType;
 import com.skniro.skniro_furniture.block.entity.KitchenSinkBlockEntity;
 import com.skniro.skniro_furniture.init.FurnitureStrings;
+import com.skniro.skniro_furniture.screen.KitchenSinkBlockScreenHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.*;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
@@ -67,11 +73,10 @@ public class KitchenSinkBlock extends BaseEntityBlock {
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!world.isClientSide()) {
             BlockEntity entity = world.getBlockEntity(pos);
-            if (entity instanceof KitchenSinkBlockEntity BlockEntity) {
-                ((ServerPlayer) player).openMenu(new SimpleMenuProvider(BlockEntity, Component.translatable(FurnitureStrings.Kitchen_Sink)));
+            if (entity instanceof KitchenSinkBlockEntity menuProvider) {
+                player.openMenu(menuProvider);
             }
         }
-
         return InteractionResult.SUCCESS;
     }
 
