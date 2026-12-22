@@ -1,6 +1,7 @@
 package com.skniro.skniro_furniture.block.renderer;
 
 import com.mojang.blaze3d.ProjectionType;
+import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -18,6 +19,7 @@ import com.skniro.skniro_furniture.Furniture;
 import com.skniro.skniro_furniture.block.entity.MirrorBlockEntity;
 import com.skniro.skniro_furniture.block.init.MirrorBlock;
 import com.skniro.skniro_furniture.block.renderer.state.MirrorBlockEntityRendererState;
+import com.skniro.skniro_furniture.client.compat.IrisCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
@@ -39,6 +41,7 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.client.renderer.texture.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -102,12 +105,11 @@ public class MirrorBlockEntityRenderer implements BlockEntityRenderer<MirrorBloc
     private static TextureResources sheenTexture;
 
     private static final Map<Long, MirrorSlot> SLOT_CACHE = new LinkedHashMap<>(16, 0.75F, true);
+    private static final SubmitNodeStorage MIRROR_SUBMIT_STORAGE = new SubmitNodeStorage();
     private static long currentFrame = 0L;
-    private static boolean submittedThisFrame = false;
 
     private final EntityRenderDispatcher entityRenderDispatcher;
     private final BlockEntityRenderDispatcher blockEntityRenderDispatcher;
-    private final SubmitNodeStorage mirrorSubmitStorage = new SubmitNodeStorage();
 
     public MirrorBlockEntityRenderer(BlockEntityRendererProvider.Context context) {
         this.entityRenderDispatcher = context.entityRenderer();
@@ -127,16 +129,12 @@ public class MirrorBlockEntityRenderer implements BlockEntityRenderer<MirrorBloc
     @Override
     public void extractRenderState(MirrorBlockEntity entity, MirrorBlockEntityRendererState state, float tickProgress,
                                    Vec3 cameraPos, @Nullable ModelFeatureRenderer.CrumblingOverlay crumblingOverlay) {
-        if (submittedThisFrame) {
-            currentFrame++;
-            submittedThisFrame = false;
-        }
-
         BlockEntityRenderer.super.extractRenderState(entity, state, tickProgress, cameraPos, crumblingOverlay);
         state.facing = entity.getBlockState().getValue(MirrorBlock.FACING);
         state.cameraPos = cameraPos;
         state.tickProgress = tickProgress;
         state.shouldRenderReflection = false;
+        state.renderedTextureId = null;
         state.reflectedEntities.clear();
         state.reflectedBlocks.clear();
         state.reflectedBlockEntities.clear();
@@ -278,25 +276,78 @@ public class MirrorBlockEntityRenderer implements BlockEntityRenderer<MirrorBloc
         state.reflectedEntities.add(new MirrorBlockEntityRendererState.ReflectedEntity(interpPos, extracted));
     }
 
+    /**
+     * Renders offscreen mirror reflections before {@code LevelRenderer.render} starts so that shader
+     * mods (e.g. Iris) have not entered level/shadow rendering or bound G-buffer overrides yet.
+     */
+    public static void renderPendingReflections(@Nullable LevelRenderState levelRenderState,
+                                                @Nullable GpuBufferSlice worldFog) {
+        currentFrame++;
+        if (levelRenderState == null || levelRenderState.blockEntityRenderStates.isEmpty()) {
+            return;
+        }
+
+        boolean hasMirror = false;
+        for (BlockEntityRenderState beState : levelRenderState.blockEntityRenderStates) {
+            if (beState instanceof MirrorBlockEntityRendererState mirrorState && mirrorState.shouldRenderReflection) {
+                hasMirror = true;
+                break;
+            }
+        }
+        if (!hasMirror) {
+            return;
+        }
+
+        Minecraft mc = Minecraft.getInstance();
+        EntityRenderDispatcher entityDispatcher = mc.getEntityRenderDispatcher();
+        BlockEntityRenderDispatcher blockEntityDispatcher = mc.getBlockEntityRenderDispatcher();
+
+        IrisCompat.runWithoutIrisOverrides(() -> {
+            mc.gameRenderer.lighting().setupFor(Lighting.Entry.LEVEL);
+            if (worldFog != null) {
+                RenderSystem.setShaderFog(worldFog);
+            }
+            for (BlockEntityRenderState beState : levelRenderState.blockEntityRenderStates) {
+                if (beState instanceof MirrorBlockEntityRendererState mirrorState && mirrorState.shouldRenderReflection) {
+                    MirrorSlot slot = acquireSlot(mirrorState.blockPos);
+                    if (slot != null) {
+                        renderReflectionToSlot(mirrorState, levelRenderState.cameraRenderState, slot,
+                                entityDispatcher, blockEntityDispatcher);
+                        mirrorState.renderedTextureId = slot.textureId;
+                    }
+                }
+            }
+        });
+    }
+
     @Override
     public void submit(MirrorBlockEntityRendererState state, PoseStack poseStack, SubmitNodeCollector collector,
                        CameraRenderState cameraState) {
-        submittedThisFrame = true;
-        if (!state.shouldRenderReflection) {
+        if (IrisCompat.isRenderingShadowPass() || !state.shouldRenderReflection) {
             return;
         }
 
-        MirrorSlot slot = acquireSlot(state.blockPos);
-        if (slot == null) {
-            return;
+        Identifier textureId = state.renderedTextureId;
+        if (textureId == null) {
+            if (IrisCompat.isShaderPackInUse() || RenderSystem.isRenderingLevel) {
+                return;
+            }
+            MirrorSlot slot = acquireSlot(state.blockPos);
+            if (slot == null) {
+                return;
+            }
+            renderReflectionToSlot(state, cameraState, slot,
+                    this.entityRenderDispatcher, this.blockEntityRenderDispatcher);
+            textureId = slot.textureId;
         }
 
-        renderReflectionToSlot(state, cameraState, slot);
-        submitMirrorQuad(state, poseStack, collector, slot.textureId);
+        submitMirrorQuad(state, poseStack, collector, textureId);
         submitGlassSheenOverlay(state, poseStack, collector);
     }
 
-    private void renderReflectionToSlot(MirrorBlockEntityRendererState state, CameraRenderState cameraState, MirrorSlot slot) {
+    private static void renderReflectionToSlot(MirrorBlockEntityRendererState state, CameraRenderState cameraState,
+                                               MirrorSlot slot, EntityRenderDispatcher entityDispatcher,
+                                               BlockEntityRenderDispatcher blockEntityDispatcher) {
         Direction facing = state.facing;
         BlockPos pos = state.blockPos;
         double fx = facing.getStepX();
@@ -366,42 +417,43 @@ public class MirrorBlockEntityRenderer implements BlockEntityRenderer<MirrorBloc
         CommandEncoder encoder = RenderSystem.getDevice().createCommandEncoder();
         encoder.clearColorAndDepthTextures(slot.colorTexture, clearColor, slot.depthTexture, 0.0D);
 
-        SubmitNodeStorage storage = this.mirrorSubmitStorage;
+        SubmitNodeStorage storage = MIRROR_SUBMIT_STORAGE;
+        storage.drainPhases(phase -> {});
         PoseStack mirrorPose = new PoseStack();
-
-        for (MovingBlockRenderState block : state.reflectedBlocks) {
-            mirrorPose.pushPose();
-            mirrorPose.translate(
-                    block.blockPos.getX() - virtualEye.x,
-                    block.blockPos.getY() - virtualEye.y,
-                    block.blockPos.getZ() - virtualEye.z);
-            storage.submitMovingBlock(mirrorPose, block, 0);
-            mirrorPose.popPose();
-        }
-
-        for (MirrorBlockEntityRendererState.ReflectedBlockEntity be : state.reflectedBlockEntities) {
-            mirrorPose.pushPose();
-            mirrorPose.translate(
-                    be.pos().getX() - virtualEye.x,
-                    be.pos().getY() - virtualEye.y,
-                    be.pos().getZ() - virtualEye.z);
-            this.blockEntityRenderDispatcher.submit(be.renderState(), mirrorPose, storage, mirrorCam);
-            mirrorPose.popPose();
-        }
-
-        for (MirrorBlockEntityRendererState.ReflectedEntity ent : state.reflectedEntities) {
-            Vec3 ep = ent.position();
-            this.entityRenderDispatcher.submit(
-                    ent.renderState(), mirrorCam,
-                    ep.x - virtualEye.x, ep.y - virtualEye.y, ep.z - virtualEye.z,
-                    mirrorPose, storage);
-        }
 
         GpuBufferSlice projSlice = slot.projectionBuffer.getBuffer(projMatrix);
         RenderSystem.backupProjectionMatrix();
         Matrix4fStack mv = RenderSystem.getModelViewStack();
         mv.pushMatrix();
         try {
+            for (MovingBlockRenderState block : state.reflectedBlocks) {
+                mirrorPose.pushPose();
+                mirrorPose.translate(
+                        block.blockPos.getX() - virtualEye.x,
+                        block.blockPos.getY() - virtualEye.y,
+                        block.blockPos.getZ() - virtualEye.z);
+                storage.submitMovingBlock(mirrorPose, block, 0);
+                mirrorPose.popPose();
+            }
+
+            for (MirrorBlockEntityRendererState.ReflectedBlockEntity be : state.reflectedBlockEntities) {
+                mirrorPose.pushPose();
+                mirrorPose.translate(
+                        be.pos().getX() - virtualEye.x,
+                        be.pos().getY() - virtualEye.y,
+                        be.pos().getZ() - virtualEye.z);
+                blockEntityDispatcher.submit(be.renderState(), mirrorPose, storage, mirrorCam);
+                mirrorPose.popPose();
+            }
+
+            for (MirrorBlockEntityRendererState.ReflectedEntity ent : state.reflectedEntities) {
+                Vec3 ep = ent.position();
+                entityDispatcher.submit(
+                        ent.renderState(), mirrorCam,
+                        ep.x - virtualEye.x, ep.y - virtualEye.y, ep.z - virtualEye.z,
+                        mirrorPose, storage);
+            }
+
             RenderSystem.setProjectionMatrix(projSlice, ProjectionType.PERSPECTIVE);
             mv.identity();
             mv.mul(viewRot);
@@ -417,6 +469,7 @@ public class MirrorBlockEntityRenderer implements BlockEntityRenderer<MirrorBloc
                 FeatureRenderDispatcher.renderAllFeatures(renderPass, prepared);
             }
         } finally {
+            storage.drainPhases(phase -> {});
             mv.popMatrix();
             RenderSystem.restoreProjectionMatrix();
         }
@@ -424,7 +477,7 @@ public class MirrorBlockEntityRenderer implements BlockEntityRenderer<MirrorBloc
 
     private static void submitMirrorQuad(MirrorBlockEntityRendererState state, PoseStack poseStack,
                                          SubmitNodeCollector collector, Identifier textureId) {
-        RenderType renderType = RenderTypes.entityCutout(textureId);
+        RenderType renderType = RenderTypes.entitySolid(textureId);
         int light = LightCoordsUtil.FULL_BRIGHT;
         float nx = state.facing.getStepX();
         float nz = state.facing.getStepZ();
