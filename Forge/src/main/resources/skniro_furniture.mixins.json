@@ -10,7 +10,8 @@
   "client": [
     "SpecialModelRenderersMixin",
     "LoomScreenMixin",
-    "AbstractContainerScreenAccessor"
+    "AbstractContainerScreenAccessor",
+    "GameRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

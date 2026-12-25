@@ -8,6 +8,13 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "skniro_furniture:acacia_wood_mirror",
+            "state": {
+              "half": "lower"
+            }
+          },
           "name": "skniro_furniture:acacia_wood_mirror"
         }
       ],
