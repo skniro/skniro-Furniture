@@ -20,7 +20,10 @@ import net.minecraft.state.property.BooleanProperty;
 import net.minecraft.state.property.EnumProperty;
 import net.minecraft.state.property.Properties;
 import net.minecraft.state.property.Property;
+import net.minecraft.util.ActionResult;
 import net.minecraft.util.DyeColor;
+import net.minecraft.util.Hand;
+import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.*;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.util.shape.VoxelShapes;
@@ -34,7 +37,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 import java.util.Optional;
 
-public class FurnitureBedBlock extends BedBlock implements BlockEntityProvider {
+public class FurnitureBedBlock extends BedBlock implements BlockEntityProvider, BannerDecoratedBlock {
     public static final EnumProperty<BedPart> PART;
     public static final BooleanProperty OCCUPIED;
     protected static final VoxelShape TOP_SHAPE;
@@ -72,6 +75,25 @@ public class FurnitureBedBlock extends BedBlock implements BlockEntityProvider {
     @Override
     public DyeColor getColor() {
         return this.color;
+    }
+
+    @Override
+    public ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
+        ItemStack stack = player.getStackInHand(hand);
+        if (BannerDecorationHelper.onUseWithBanner(stack, world, pos, state, player) == ActionResult.SUCCESS) {
+            return ActionResult.SUCCESS;
+        }
+        if (player.shouldCancelInteraction()
+                && BannerDecorationHelper.clearIfDecorated(world, pos, this.getDecorationPositions(world, pos, state))) {
+            return ActionResult.SUCCESS;
+        }
+        return super.onUse(state, world, pos, player, hand, hit);
+    }
+
+    @Override
+    public List<BlockPos> getDecorationPositions(World world, BlockPos pos, BlockState state) {
+        Direction otherDir = getDirectionTowardsOtherPart(state.get(PART), state.get(FACING));
+        return List.of(pos, pos.offset(otherDir));
     }
 
     @Nullable
@@ -261,6 +283,10 @@ public class FurnitureBedBlock extends BedBlock implements BlockEntityProvider {
         if (!world.isClient) {
             BlockPos blockPos = pos.offset((Direction)state.get(FACING));
             world.setBlockState(blockPos, (BlockState)state.with(PART, BedPart.HEAD), 3);
+            if (world.getBlockEntity(pos) instanceof FurnitureBedBlockEntity footBe
+                    && world.getBlockEntity(blockPos) instanceof FurnitureBedBlockEntity headBe) {
+                headBe.copyDecorationFrom(footBe);
+            }
             world.updateNeighbors(pos, Blocks.AIR);
             state.updateNeighbors(world, pos, 3);
         }

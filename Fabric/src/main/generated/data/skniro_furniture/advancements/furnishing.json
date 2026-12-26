@@ -1,0 +1,36 @@
+{
+  "criteria": {
+    "get_furniture": {
+      "conditions": {
+        "items": [
+          {
+            "tag": "skniro_furniture:furniture"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "background": "minecraft:textures/block/oak_planks.png",
+    "description": {
+      "translate": "advancements.skniro_furniture.furnishing.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "skniro_furniture:acacia_plank_chair"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.skniro_furniture.furnishing.title"
+    }
+  },
+  "requirements": [
+    [
+      "get_furniture"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

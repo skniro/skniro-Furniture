@@ -127,7 +127,9 @@ public abstract class AbstractFurnitureContainerBlockEntity extends Randomizable
 
     @Override
     public void setChanged() {
-        level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        if (level != null) {
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        }
         super.setChanged();
     }
 

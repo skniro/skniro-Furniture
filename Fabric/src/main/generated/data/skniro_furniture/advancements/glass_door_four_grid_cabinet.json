@@ -1,0 +1,36 @@
+{
+  "parent": "skniro_furniture:four_grid_cabinet",
+  "criteria": {
+    "get_glass_door_four_grid_cabinet": {
+      "conditions": {
+        "items": [
+          {
+            "tag": "skniro_furniture:glass_door_four_grid_cabinets"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.skniro_furniture.glass_door_four_grid_cabinet.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "skniro_furniture:acacia_plank_double_glass_doors_four_grid_cabinet"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.skniro_furniture.glass_door_four_grid_cabinet.title"
+    }
+  },
+  "requirements": [
+    [
+      "get_glass_door_four_grid_cabinet"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

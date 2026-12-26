@@ -36,8 +36,10 @@ public class SofaEntity extends Entity {
     }
 
     @Override
-    protected void removePassenger(Entity passenger) {
-        super.removePassenger(passenger);
-        this.kill();
+    public void tick() {
+        super.tick();
+        if (!this.getWorld().isClient && this.getPassengerList().isEmpty() && this.age > 20) {
+            this.discard();
+        }
     }
 }

@@ -1,0 +1,36 @@
+{
+  "parent": "skniro_furniture:furniture_intro",
+  "criteria": {
+    "get_sofa": {
+      "conditions": {
+        "items": [
+          {
+            "tag": "skniro_furniture:sofas"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.skniro_furniture.sofa.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "skniro_furniture:black_sofa"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.skniro_furniture.sofa.title"
+    }
+  },
+  "requirements": [
+    [
+      "get_sofa"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -47,25 +47,26 @@ public class PlateBlock extends BlockWithEntity {
 
     @Override
     public ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
+        if (world.isClient()) {
+            return ActionResult.SUCCESS;
+        }
         ItemStack stack = player.getStackInHand(hand);
-        if(world.getBlockEntity(pos) instanceof PlateBlockEntity BlockEntity) {
-            if(BlockEntity.isEmpty() && !stack.isEmpty()) {
-                BlockEntity.setStack(0, stack.copyWithCount(1));
-                world.playSound(player, pos, SoundEvents.ENTITY_ITEM_PICKUP, SoundCategory.BLOCKS, 1f, 2f);
+        if (world.getBlockEntity(pos) instanceof PlateBlockEntity blockEntity) {
+            if (blockEntity.isEmpty() && !stack.isEmpty()) {
+                blockEntity.setStack(0, stack.copyWithCount(1));
+                world.playSound(null, pos, SoundEvents.ENTITY_ITEM_PICKUP, SoundCategory.BLOCKS, 1f, 2f);
                 stack.decrement(1);
-
-                BlockEntity.markDirty();
-                world.updateListeners(pos, state, state, 0);
-            } else if(stack.isEmpty() && !player.isSneaking()) {
-                ItemStack stackOnPedestal = BlockEntity.getStack(0);
-                player.setStackInHand(Hand.MAIN_HAND, stackOnPedestal);
-                world.playSound(player, pos, SoundEvents.ENTITY_ITEM_PICKUP, SoundCategory.BLOCKS, 1f, 1f);
-                BlockEntity.clear();
-                BlockEntity.markDirty();
-                world.updateListeners(pos, state, state, 0);
+                blockEntity.markDirty();
+                world.updateListeners(pos, state, state, Block.NOTIFY_ALL);
+            } else if (!blockEntity.isEmpty() && stack.isEmpty() && !player.isSneaking()) {
+                ItemStack stackOnPedestal = blockEntity.getStack(0).copy();
+                player.setStackInHand(hand, stackOnPedestal);
+                world.playSound(null, pos, SoundEvents.ENTITY_ITEM_PICKUP, SoundCategory.BLOCKS, 1f, 1f);
+                blockEntity.clear();
+                blockEntity.markDirty();
+                world.updateListeners(pos, state, state, Block.NOTIFY_ALL);
             }
         }
-
         return ActionResult.SUCCESS;
     }
 

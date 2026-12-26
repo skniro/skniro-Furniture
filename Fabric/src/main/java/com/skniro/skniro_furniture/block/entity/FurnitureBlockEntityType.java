@@ -7,7 +7,12 @@ import com.skniro.skniro_furniture.block.FurnitureKitchenBlocks;
 import com.skniro.skniro_furniture.block.FurnitureLivingroomBlocks;
 import com.skniro.skniro_furniture.block.MapleFurnitureBlocks;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
+import com.skniro.skniro_furniture.block.init.CoffeeChairBlock;
+import com.skniro.skniro_furniture.block.init.CushionBlock;
+import net.minecraft.block.Block;
 import net.minecraft.block.entity.BlockEntity;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.datafixer.TypeReferences;
 import net.minecraft.registry.Registries;
@@ -941,6 +946,91 @@ public class FurnitureBlockEntityType {
                     )
             );
 
+
+
+    public static final BlockEntityType<DividerBlockEntity> Divider_BLOCK_ENTITY =
+            create("divider_block_entity",
+                    FabricBlockEntityTypeBuilder.create(DividerBlockEntity::new,
+                            MapleFurnitureBlocks.WHITE_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.ORANGE_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.MAGENTA_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.LIGHT_BLUE_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.YELLOW_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.LIME_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.PINK_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.GRAY_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.LIGHT_GRAY_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.CYAN_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.PURPLE_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.BLUE_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.BROWN_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.GREEN_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.RED_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.BLACK_WOOD_DIVIDER
+                    )
+            );
+
+    public static final BlockEntityType<CushionBlockEntity> Cushion_BLOCK_ENTITY =
+            create("cushion_block_entity",
+                    FabricBlockEntityTypeBuilder.create(CushionBlockEntity::new,
+                            cushionBlocks().toArray(new Block[0])
+                    )
+            );
+
+    private static List<Block> cushionBlocks() {
+        List<Block> blocks = new ArrayList<>();
+        for (Block block : Registries.BLOCK) {
+            if (block instanceof CushionBlock) {
+                blocks.add(block);
+            }
+        }
+        return blocks;
+    }
+
+    public static final BlockEntityType<CoffeeChairBlockEntity> CoffeeChair_BLOCK_ENTITY =
+            create("coffee_chair_block_entity",
+                    FabricBlockEntityTypeBuilder.create(CoffeeChairBlockEntity::new,
+                            coffeeChairBlocks().toArray(new Block[0])
+                    )
+            );
+
+    private static List<Block> coffeeChairBlocks() {
+        List<Block> blocks = new ArrayList<>();
+        for (Block block : Registries.BLOCK) {
+            if (block instanceof CoffeeChairBlock) {
+                blocks.add(block);
+            }
+        }
+        return blocks;
+    }
+
+    public static final BlockEntityType<MirrorBlockEntity> Mirror_BLOCK_ENTITY =
+            create("mirror_block_entity",
+                    FabricBlockEntityTypeBuilder.create(MirrorBlockEntity::new,
+                            FurnitureBedroomBlocks.OAK_PLANKS_MIRROR,
+                            FurnitureBedroomBlocks.OAK_WOOD_MIRROR,
+                            FurnitureBedroomBlocks.SPRUCE_PLANKS_MIRROR,
+                            FurnitureBedroomBlocks.SPRUCE_WOOD_MIRROR,
+                            FurnitureBedroomBlocks.BIRCH_PLANKS_MIRROR,
+                            FurnitureBedroomBlocks.BIRCH_WOOD_MIRROR,
+                            FurnitureBedroomBlocks.JUNGLE_PLANKS_MIRROR,
+                            FurnitureBedroomBlocks.JUNGLE_WOOD_MIRROR,
+                            FurnitureBedroomBlocks.ACACIA_PLANKS_MIRROR,
+                            FurnitureBedroomBlocks.ACACIA_WOOD_MIRROR,
+                            FurnitureBedroomBlocks.DARK_OAK_PLANKS_MIRROR,
+                            FurnitureBedroomBlocks.DARK_OAK_WOOD_MIRROR,
+                            FurnitureBedroomBlocks.MANGROVE_PLANKS_MIRROR,
+                            FurnitureBedroomBlocks.MANGROVE_WOOD_MIRROR,
+                            FurnitureBedroomBlocks.CHERRY_PLANKS_MIRROR,
+                            FurnitureBedroomBlocks.CHERRY_WOOD_MIRROR,
+                            FurnitureBedroomBlocks.CRIMSON_PLANKS_MIRROR,
+                            FurnitureBedroomBlocks.CRIMSON_HYPHAE_MIRROR,
+                            FurnitureBedroomBlocks.WARPED_PLANKS_MIRROR,
+                            FurnitureBedroomBlocks.WARPED_HYPHAE_MIRROR,
+                            FurnitureBedroomBlocks.BAMBOO_PLANKS_MIRROR,
+                            FurnitureBedroomBlocks.BAMBOO_BLOCK_MIRROR
+                    )
+            );
 
     private static <T extends BlockEntity> BlockEntityType create(String id, FabricBlockEntityTypeBuilder<T> builder) {
         Type<?> type = Util.getChoiceType(TypeReferences.BLOCK_ENTITY, id);

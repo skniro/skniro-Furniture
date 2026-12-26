@@ -20,6 +20,28 @@
               }
             }
           ],
+          "functions": [
+            {
+              "function": "minecraft:copy_name",
+              "source": "block_entity"
+            },
+            {
+              "function": "minecraft:copy_nbt",
+              "ops": [
+                {
+                  "op": "replace",
+                  "source": "Patterns",
+                  "target": "BlockEntityTag.Patterns"
+                },
+                {
+                  "op": "replace",
+                  "source": "Base",
+                  "target": "BlockEntityTag.Base"
+                }
+              ],
+              "source": "block_entity"
+            }
+          ],
           "name": "skniro_furniture:jungle_lime_wood_bed"
         }
       ],

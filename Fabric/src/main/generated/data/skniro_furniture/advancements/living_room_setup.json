@@ -1,0 +1,75 @@
+{
+  "parent": "skniro_furniture:furnishing",
+  "criteria": {
+    "get_end_table": {
+      "conditions": {
+        "items": [
+          {
+            "tag": "skniro_furniture:end_tables"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "get_sofa": {
+      "conditions": {
+        "items": [
+          {
+            "tag": "skniro_furniture:sofas"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "get_tv": {
+      "conditions": {
+        "items": [
+          {
+            "tag": "skniro_furniture:tvs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "get_tv_stand": {
+      "conditions": {
+        "items": [
+          {
+            "tag": "skniro_furniture:tv_stands"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.skniro_furniture.living_room_setup.description"
+    },
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+      "item": "skniro_furniture:black_sofa"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.skniro_furniture.living_room_setup.title"
+    }
+  },
+  "requirements": [
+    [
+      "get_sofa"
+    ],
+    [
+      "get_end_table"
+    ],
+    [
+      "get_tv_stand"
+    ],
+    [
+      "get_tv"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -89,8 +89,11 @@ public class CabinetBlockEntityRenderer implements BlockEntityRenderer<CabinetBl
     }
 
     private int getLightLevel(World world, BlockPos pos) {
+        if (world == null) {
+            return LightmapTextureManager.MAX_LIGHT_COORDINATE;
+        }
         int bLight = world.getLightLevel(LightType.BLOCK, pos);
         int sLight = world.getLightLevel(LightType.SKY, pos);
-        return LightmapTextureManager.pack(bLight, Math.max(sLight, 15));
+        return LightmapTextureManager.pack(bLight, sLight);
     }
 }

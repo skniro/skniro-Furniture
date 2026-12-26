@@ -1,0 +1,36 @@
+{
+  "parent": "skniro_furniture:living_room_setup",
+  "criteria": {
+    "get_tv_stand": {
+      "conditions": {
+        "items": [
+          {
+            "tag": "skniro_furniture:tv_stands"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.skniro_furniture.tv_stand.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "skniro_furniture:acacia_planks_tv_stand"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.skniro_furniture.tv_stand.title"
+    }
+  },
+  "requirements": [
+    [
+      "get_tv_stand"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

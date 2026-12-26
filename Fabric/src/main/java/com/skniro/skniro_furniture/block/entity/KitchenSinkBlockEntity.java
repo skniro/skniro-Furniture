@@ -56,8 +56,8 @@ public class KitchenSinkBlockEntity extends BlockEntity implements ExtendedScree
             @Override
             public void set(int index, int value) {
                 switch (index) {
-                    case 0: KitchenSinkBlockEntity.this.progress = value;
-                    case 1: KitchenSinkBlockEntity.this.maxProgress = value;
+                    case 0 -> KitchenSinkBlockEntity.this.progress = value;
+                    case 1 -> KitchenSinkBlockEntity.this.maxProgress = value;
                 }
             }
 
@@ -78,7 +78,9 @@ public class KitchenSinkBlockEntity extends BlockEntity implements ExtendedScree
 
     @Override
     public void markDirty() {
-        world.updateListeners(pos, getCachedState(), getCachedState(), 3);
+        if (world != null) {
+            world.updateListeners(pos, getCachedState(), getCachedState(), 3);
+        }
         super.markDirty();
     }
 

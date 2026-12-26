@@ -135,7 +135,9 @@ public abstract class AbstractFurnitureContainerBlockEntity extends LootableCont
 
     @Override
     public void markDirty() {
-        world.updateListeners(pos, getCachedState(), getCachedState(), 3);
+        if (world != null) {
+            world.updateListeners(pos, getCachedState(), getCachedState(), 3);
+        }
         super.markDirty();
     }
 

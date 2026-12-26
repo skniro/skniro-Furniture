@@ -36,8 +36,10 @@ public class ChairEntity extends Entity {
     }
 
     @Override
-    protected void removePassenger(Entity passenger) {
-        super.removePassenger(passenger);
-        this.kill();
+    public void tick() {
+        super.tick();
+        if (!this.level().isClientSide && this.getPassengers().isEmpty() && this.tickCount > 20) {
+            this.discard();
+        }
     }
 }

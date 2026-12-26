@@ -57,7 +57,6 @@ public class OtherCabinetBlockEntityRenderer implements BlockEntityRenderer<Cabi
                 float x = (i % 3) * 1.1f;
                 float z = (i / 3) * 1.1f;
                 matrices.translate(x, 0, z);
-                System.out.println("Slot " + i + ": " + stack);
                 itemRenderer.renderItem(stack, ModelTransformationMode.GUI, getLightLevel(entity.getWorld(), entity.getPos()), OverlayTexture.DEFAULT_UV, matrices, vertexConsumers, entity.getWorld(), 1);
                 matrices.pop();
             }
@@ -68,8 +67,11 @@ public class OtherCabinetBlockEntityRenderer implements BlockEntityRenderer<Cabi
     //}
 
     private int getLightLevel(World world, BlockPos pos) {
+        if (world == null) {
+            return LightmapTextureManager.MAX_LIGHT_COORDINATE;
+        }
         int bLight = world.getLightLevel(LightType.BLOCK, pos);
         int sLight = world.getLightLevel(LightType.SKY, pos);
-        return LightmapTextureManager.pack(bLight, Math.max(sLight, 15));
+        return LightmapTextureManager.pack(bLight, sLight);
     }
 }

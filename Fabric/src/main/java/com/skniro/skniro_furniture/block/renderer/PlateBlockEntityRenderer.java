@@ -46,6 +46,9 @@ public class PlateBlockEntityRenderer implements BlockEntityRenderer<PlateBlockE
     }
 
     private int getLightLevel(World world, BlockPos pos) {
+        if (world == null) {
+            return LightmapTextureManager.MAX_LIGHT_COORDINATE;
+        }
         int bLight = world.getLightLevel(LightType.BLOCK, pos);
         int sLight = world.getLightLevel(LightType.SKY, pos);
         return LightmapTextureManager.pack(bLight, sLight);

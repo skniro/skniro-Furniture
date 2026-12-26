@@ -1,0 +1,101 @@
+{
+  "parent": "skniro_furniture:furnishing",
+  "criteria": {
+    "get_counter": {
+      "conditions": {
+        "items": [
+          {
+            "tag": "skniro_furniture:counters"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "get_counter_drawer": {
+      "conditions": {
+        "items": [
+          {
+            "tag": "skniro_furniture:counter_drawers"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "get_fridge": {
+      "conditions": {
+        "items": [
+          {
+            "tag": "skniro_furniture:fridges"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "get_kitchen_cabinet": {
+      "conditions": {
+        "items": [
+          {
+            "tag": "skniro_furniture:kitchen_cabinets"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "get_oven": {
+      "conditions": {
+        "items": [
+          {
+            "tag": "skniro_furniture:ovens"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "get_sink": {
+      "conditions": {
+        "items": [
+          {
+            "tag": "skniro_furniture:sinks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.skniro_furniture.kitchen_beginner.description"
+    },
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+      "item": "skniro_furniture:black_kitchen_counter"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.skniro_furniture.kitchen_beginner.title"
+    }
+  },
+  "requirements": [
+    [
+      "get_counter"
+    ],
+    [
+      "get_counter_drawer"
+    ],
+    [
+      "get_kitchen_cabinet"
+    ],
+    [
+      "get_sink"
+    ],
+    [
+      "get_oven"
+    ],
+    [
+      "get_fridge"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
