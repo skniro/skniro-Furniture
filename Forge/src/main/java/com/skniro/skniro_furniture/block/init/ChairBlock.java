@@ -53,6 +53,17 @@ public class ChairBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
+    protected void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean moved) {
+        if (!state.is(newState.getBlock())) {
+            for (ChairEntity seat : world.getEntities(MapleEntityType.CHAIR_ENTITY.get(), new AABB(pos), chair -> true)) {
+                seat.ejectPassengers();
+                seat.discard();
+            }
+        }
+        super.onRemove(state, world, pos, newState, moved);
+    }
+
+    @Override
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return SHAPE;
     }

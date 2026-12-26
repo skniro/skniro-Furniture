@@ -33,10 +33,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.apache.commons.lang3.ArrayUtils;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class FurnitureBedBlock extends BedBlock implements EntityBlock {
+public class FurnitureBedBlock extends BedBlock implements BannerDecoratedBlock, EntityBlock {
     public static final MapCodec<FurnitureBedBlock> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(DyeColor.CODEC.fieldOf("color").forGetter(FurnitureBedBlock::getColor), propertiesCodec()).apply(instance, FurnitureBedBlock::new));
     public static final EnumProperty<BedPart> PART;
     public static final BooleanProperty OCCUPIED;
@@ -69,12 +70,26 @@ public class FurnitureBedBlock extends BedBlock implements EntityBlock {
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new FurnitureBedBlockEntity(pos, state, this.color);
+        return new FurnitureBedBlockEntity(pos, state);
     }
 
     @Override
     public DyeColor getColor() {
         return this.color;
+    }
+
+    @Override
+    public List<BlockPos> getDecorationPositions(Level world, BlockPos pos, BlockState state) {
+        BedPart part = state.getValue(PART);
+        Direction facing = state.getValue(FACING);
+        BlockPos otherPos = part == BedPart.FOOT ? pos.relative(facing) : pos.relative(facing.getOpposite());
+        List<BlockPos> positions = new ArrayList<>();
+        positions.add(pos);
+        BlockState otherState = world.getBlockState(otherPos);
+        if (otherState.is(this) && otherState.getValue(PART) != part) {
+            positions.add(otherPos);
+        }
+        return positions;
     }
 
     @Nullable
@@ -266,6 +281,11 @@ public class FurnitureBedBlock extends BedBlock implements EntityBlock {
             world.setBlock(blockPos, (BlockState)state.setValue(PART, BedPart.HEAD), 3);
             world.blockUpdated(pos, Blocks.AIR);
             state.updateNeighbourShapes(world, pos, 3);
+            if (world.getBlockEntity(pos) instanceof FurnitureBedBlockEntity foot && foot.isDecorated()
+                    && world.getBlockEntity(blockPos) instanceof FurnitureBedBlockEntity head) {
+                head.copyDecorationFrom(foot);
+                foot.markUpdated();
+            }
         }
 
     }

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "group": "mirror",
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "item": "minecraft:stripped_crimson_stem"
+    }
+  },
+  "pattern": [
+    "PGP",
+    "PGP",
+    "PIP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "skniro_furniture:crimson_wood_mirror"
+  }
+}

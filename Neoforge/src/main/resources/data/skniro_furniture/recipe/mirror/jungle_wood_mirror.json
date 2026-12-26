@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "group": "mirror",
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "item": "minecraft:stripped_jungle_log"
+    }
+  },
+  "pattern": [
+    "PGP",
+    "PGP",
+    "PIP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "skniro_furniture:jungle_wood_mirror"
+  }
+}

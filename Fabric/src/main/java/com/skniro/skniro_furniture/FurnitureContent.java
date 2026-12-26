@@ -1712,6 +1712,29 @@ public class FurnitureContent {
 
 
         ItemGroupEvents.modifyEntriesEvent(Furniture.Furniture_Group_Bedroom_Furniture).register(content -> {
+            content.add(FurnitureBedroomBlocks.OAK_PLANKS_MIRROR);
+            content.add(FurnitureBedroomBlocks.OAK_WOOD_MIRROR);
+            content.add(FurnitureBedroomBlocks.SPRUCE_PLANKS_MIRROR);
+            content.add(FurnitureBedroomBlocks.SPRUCE_WOOD_MIRROR);
+            content.add(FurnitureBedroomBlocks.BIRCH_PLANKS_MIRROR);
+            content.add(FurnitureBedroomBlocks.BIRCH_WOOD_MIRROR);
+            content.add(FurnitureBedroomBlocks.JUNGLE_PLANKS_MIRROR);
+            content.add(FurnitureBedroomBlocks.JUNGLE_WOOD_MIRROR);
+            content.add(FurnitureBedroomBlocks.ACACIA_PLANKS_MIRROR);
+            content.add(FurnitureBedroomBlocks.ACACIA_WOOD_MIRROR);
+            content.add(FurnitureBedroomBlocks.DARK_OAK_PLANKS_MIRROR);
+            content.add(FurnitureBedroomBlocks.DARK_OAK_WOOD_MIRROR);
+            content.add(FurnitureBedroomBlocks.MANGROVE_PLANKS_MIRROR);
+            content.add(FurnitureBedroomBlocks.MANGROVE_WOOD_MIRROR);
+            content.add(FurnitureBedroomBlocks.CHERRY_PLANKS_MIRROR);
+            content.add(FurnitureBedroomBlocks.CHERRY_WOOD_MIRROR);
+            content.add(FurnitureBedroomBlocks.CRIMSON_PLANKS_MIRROR);
+            content.add(FurnitureBedroomBlocks.CRIMSON_HYPHAE_MIRROR);
+            content.add(FurnitureBedroomBlocks.WARPED_PLANKS_MIRROR);
+            content.add(FurnitureBedroomBlocks.WARPED_HYPHAE_MIRROR);
+            content.add(FurnitureBedroomBlocks.BAMBOO_PLANKS_MIRROR);
+            content.add(FurnitureBedroomBlocks.BAMBOO_BLOCK_MIRROR);
+
             content.add(FurnitureBedroomBlocks.OAK_PLANKS_BEDSIDE_CABINET);
             content.add(FurnitureBedroomBlocks.OAK_WOOD_BEDSIDE_CABINET);
             content.add(FurnitureBedroomBlocks.SPRUCE_PLANKS_BEDSIDE_CABINET);

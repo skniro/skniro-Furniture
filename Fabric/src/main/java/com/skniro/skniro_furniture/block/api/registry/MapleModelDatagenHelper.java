@@ -1,6 +1,7 @@
 package com.skniro.skniro_furniture.block.api.registry;
 
 import com.mojang.datafixers.util.Pair;
+import com.skniro.skniro_furniture.Furniture;
 import com.skniro.skniro_furniture.block.init.FurnitureBedBlock;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -50,6 +51,19 @@ public class MapleModelDatagenHelper {
         Identifier identifier = ModelIds.getBlockModelId(block);
         Identifier identifier2 = ModelIds.getBlockSubModelId(block,"_on");
         generator.blockStateCollector.accept(VariantsBlockStateSupplier.create(block).coordinate(createBooleanModelMap(Properties.LIT, identifier2, identifier)));
+    }
+
+    public void registerMirror(Block block) {
+        Identifier lowerModel = ModelIds.getBlockModelId(block);
+        Identifier upperModel = Identifier.of(Furniture.MOD_ID, "block/mirror_top");
+
+        BlockStateVariantMap.DoubleProperty<Direction, DoubleBlockHalf> variantMap =
+                BlockStateVariantMap.create(Properties.HORIZONTAL_FACING, Properties.DOUBLE_BLOCK_HALF);
+
+        fillSimpleDoubleVariantMap(variantMap, DoubleBlockHalf.LOWER, lowerModel);
+        fillSimpleDoubleVariantMap(variantMap, DoubleBlockHalf.UPPER, upperModel);
+
+        generator.blockStateCollector.accept(VariantsBlockStateSupplier.create(block).coordinate(variantMap));
     }
 
     public void registerFridge(Block block) {

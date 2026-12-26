@@ -5,7 +5,12 @@ import com.skniro.skniro_furniture.block.FurnitureBedroomBlocks;
 import com.skniro.skniro_furniture.block.FurnitureKitchenBlocks;
 import com.skniro.skniro_furniture.block.FurnitureLivingroomBlocks;
 import com.skniro.skniro_furniture.block.MapleFurnitureBlocks;
+import com.skniro.skniro_furniture.block.init.CoffeeChairBlock;
+import com.skniro.skniro_furniture.block.init.CushionBlock;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -925,6 +930,87 @@ public class FurnitureBlockEntityType {
                             FurnitureBedroomBlocks.WARPED_HYPHAE_BOOK_Desk.get(),
                             FurnitureBedroomBlocks.BAMBOO_PLANKS_BOOK_Desk.get(),
                             FurnitureBedroomBlocks.BAMBOO_BLOCK_BOOK_Desk.get()
+                    ).build(null));
+
+
+    public static final Supplier<BlockEntityType<DividerBlockEntity>> Divider_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("divider_block_entity",
+                    () -> BlockEntityType.Builder.of(DividerBlockEntity::new,
+                                    MapleFurnitureBlocks.WHITE_WOOD_DIVIDER.get(),
+                                    MapleFurnitureBlocks.ORANGE_WOOD_DIVIDER.get(),
+                                    MapleFurnitureBlocks.MAGENTA_WOOD_DIVIDER.get(),
+                                    MapleFurnitureBlocks.LIGHT_BLUE_WOOD_DIVIDER.get(),
+                                    MapleFurnitureBlocks.YELLOW_WOOD_DIVIDER.get(),
+                                    MapleFurnitureBlocks.LIME_WOOD_DIVIDER.get(),
+                                    MapleFurnitureBlocks.PINK_WOOD_DIVIDER.get(),
+                                    MapleFurnitureBlocks.GRAY_WOOD_DIVIDER.get(),
+                                    MapleFurnitureBlocks.LIGHT_GRAY_WOOD_DIVIDER.get(),
+                                    MapleFurnitureBlocks.CYAN_WOOD_DIVIDER.get(),
+                                    MapleFurnitureBlocks.PURPLE_WOOD_DIVIDER.get(),
+                                    MapleFurnitureBlocks.BLUE_WOOD_DIVIDER.get(),
+                                    MapleFurnitureBlocks.BROWN_WOOD_DIVIDER.get(),
+                                    MapleFurnitureBlocks.GREEN_WOOD_DIVIDER.get(),
+                                    MapleFurnitureBlocks.RED_WOOD_DIVIDER.get(),
+                                    MapleFurnitureBlocks.BLACK_WOOD_DIVIDER.get()
+                    ).build(null));
+
+    public static final Supplier<BlockEntityType<CushionBlockEntity>> Cushion_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("cushion_block_entity",
+                    () -> BlockEntityType.Builder.of(CushionBlockEntity::new,
+                                    cushionBlocks().toArray(new Block[0])
+                    ).build(null));
+
+    private static List<Block> cushionBlocks() {
+        List<Block> blocks = new ArrayList<>();
+        for (Block block : BuiltInRegistries.BLOCK) {
+            if (block instanceof CushionBlock) {
+                blocks.add(block);
+            }
+        }
+        return blocks;
+    }
+
+    public static final Supplier<BlockEntityType<CoffeeChairBlockEntity>> CoffeeChair_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("coffee_chair_block_entity",
+                    () -> BlockEntityType.Builder.of(CoffeeChairBlockEntity::new,
+                                    coffeeChairBlocks().toArray(new Block[0])
+                    ).build(null));
+
+    private static List<Block> coffeeChairBlocks() {
+        List<Block> blocks = new ArrayList<>();
+        for (Block block : BuiltInRegistries.BLOCK) {
+            if (block instanceof CoffeeChairBlock) {
+                blocks.add(block);
+            }
+        }
+        return blocks;
+    }
+
+    public static final Supplier<BlockEntityType<MirrorBlockEntity>> Mirror_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("mirror_block_entity",
+                    () -> BlockEntityType.Builder.of(MirrorBlockEntity::new,
+                                    FurnitureBedroomBlocks.OAK_PLANKS_MIRROR.get(),
+                                    FurnitureBedroomBlocks.OAK_WOOD_MIRROR.get(),
+                                    FurnitureBedroomBlocks.SPRUCE_PLANKS_MIRROR.get(),
+                                    FurnitureBedroomBlocks.SPRUCE_WOOD_MIRROR.get(),
+                                    FurnitureBedroomBlocks.BIRCH_PLANKS_MIRROR.get(),
+                                    FurnitureBedroomBlocks.BIRCH_WOOD_MIRROR.get(),
+                                    FurnitureBedroomBlocks.JUNGLE_PLANKS_MIRROR.get(),
+                                    FurnitureBedroomBlocks.JUNGLE_WOOD_MIRROR.get(),
+                                    FurnitureBedroomBlocks.ACACIA_PLANKS_MIRROR.get(),
+                                    FurnitureBedroomBlocks.ACACIA_WOOD_MIRROR.get(),
+                                    FurnitureBedroomBlocks.DARK_OAK_PLANKS_MIRROR.get(),
+                                    FurnitureBedroomBlocks.DARK_OAK_WOOD_MIRROR.get(),
+                                    FurnitureBedroomBlocks.MANGROVE_PLANKS_MIRROR.get(),
+                                    FurnitureBedroomBlocks.MANGROVE_WOOD_MIRROR.get(),
+                                    FurnitureBedroomBlocks.CHERRY_PLANKS_MIRROR.get(),
+                                    FurnitureBedroomBlocks.CHERRY_WOOD_MIRROR.get(),
+                                    FurnitureBedroomBlocks.CRIMSON_PLANKS_MIRROR.get(),
+                                    FurnitureBedroomBlocks.CRIMSON_HYPHAE_MIRROR.get(),
+                                    FurnitureBedroomBlocks.WARPED_PLANKS_MIRROR.get(),
+                                    FurnitureBedroomBlocks.WARPED_HYPHAE_MIRROR.get(),
+                                    FurnitureBedroomBlocks.BAMBOO_PLANKS_MIRROR.get(),
+                                    FurnitureBedroomBlocks.BAMBOO_BLOCK_MIRROR.get()
                     ).build(null));
 
     public static void registerMapleBlockEntityType(IEventBus eventBus) {

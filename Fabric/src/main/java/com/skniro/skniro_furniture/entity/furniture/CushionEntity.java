@@ -46,8 +46,15 @@ public class CushionEntity extends Entity {
     }
 
     @Override
+    public void tick() {
+        super.tick();
+        if (!this.getWorld().isClient() && this.age > 0 && !this.hasPassengers()) {
+            this.discard();
+        }
+    }
+
+    @Override
     protected void removePassenger(Entity passenger) {
         super.removePassenger(passenger);
-        this.kill();
-    }
+}
 }

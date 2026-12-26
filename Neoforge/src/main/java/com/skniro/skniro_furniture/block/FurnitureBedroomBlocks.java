@@ -2,6 +2,7 @@ package com.skniro.skniro_furniture.block;
 
 import com.skniro.skniro_furniture.Furniture;
 import com.skniro.skniro_furniture.block.init.*;
+import com.skniro.skniro_furniture.item.FurnitureBannerItem;
 import com.skniro.skniro_furniture.item.FurnitureItems;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.BlockItem;
@@ -22,6 +23,29 @@ import java.util.function.ToIntFunction;
 
 public class FurnitureBedroomBlocks {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(BuiltInRegistries.BLOCK, Furniture.MOD_ID);
+
+        public static final Supplier<Block> OAK_PLANKS_MIRROR = registerMirror("oak_planks_mirror");
+    public static final Supplier<Block> OAK_WOOD_MIRROR = registerMirror("oak_wood_mirror");
+    public static final Supplier<Block> SPRUCE_PLANKS_MIRROR = registerMirror("spruce_planks_mirror");
+    public static final Supplier<Block> SPRUCE_WOOD_MIRROR = registerMirror("spruce_wood_mirror");
+    public static final Supplier<Block> BIRCH_PLANKS_MIRROR = registerMirror("birch_planks_mirror");
+    public static final Supplier<Block> BIRCH_WOOD_MIRROR = registerMirror("birch_wood_mirror");
+    public static final Supplier<Block> JUNGLE_PLANKS_MIRROR = registerMirror("jungle_planks_mirror");
+    public static final Supplier<Block> JUNGLE_WOOD_MIRROR = registerMirror("jungle_wood_mirror");
+    public static final Supplier<Block> ACACIA_PLANKS_MIRROR = registerMirror("acacia_planks_mirror");
+    public static final Supplier<Block> ACACIA_WOOD_MIRROR = registerMirror("acacia_wood_mirror");
+    public static final Supplier<Block> DARK_OAK_PLANKS_MIRROR = registerMirror("dark_oak_planks_mirror");
+    public static final Supplier<Block> DARK_OAK_WOOD_MIRROR = registerMirror("dark_oak_wood_mirror");
+    public static final Supplier<Block> MANGROVE_PLANKS_MIRROR = registerMirror("mangrove_planks_mirror");
+    public static final Supplier<Block> MANGROVE_WOOD_MIRROR = registerMirror("mangrove_wood_mirror");
+    public static final Supplier<Block> CHERRY_PLANKS_MIRROR = registerMirror("cherry_planks_mirror");
+    public static final Supplier<Block> CHERRY_WOOD_MIRROR = registerMirror("cherry_wood_mirror");
+    public static final Supplier<Block> CRIMSON_PLANKS_MIRROR = registerMirror("crimson_planks_mirror");
+    public static final Supplier<Block> CRIMSON_HYPHAE_MIRROR = registerMirror("crimson_wood_mirror");
+    public static final Supplier<Block> WARPED_PLANKS_MIRROR = registerMirror("warped_planks_mirror");
+    public static final Supplier<Block> WARPED_HYPHAE_MIRROR = registerMirror("warped_wood_mirror");
+    public static final Supplier<Block> BAMBOO_PLANKS_MIRROR = registerMirror("bamboo_planks_mirror");
+    public static final Supplier<Block> BAMBOO_BLOCK_MIRROR = registerMirror("bamboo_wood_mirror");
 
     public static final Supplier<Block> OAK_PLANKS_BEDSIDE_CABINET = registerBlock("oak_planks_bedside_cabinet",
             ()-> new BedsideCabinetBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion()));
@@ -558,6 +582,10 @@ public class FurnitureBedroomBlocks {
             return (Boolean)p_50763_.getValue(BlockStateProperties.LIT) ? p_50760_ : 0;
         };
     }
+    private static Supplier<Block> registerMirror(String name) {
+        return registerBlock(name, () -> new MirrorBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).sound(SoundType.GLASS).noOcclusion()));
+    }
+
     private static <T extends Block> Supplier<T> registerBlockWithoutItem(String name, Supplier<T> block) {
         Supplier<T> toReturn = BLOCKS.register(name, block);
         return toReturn;
@@ -569,9 +597,14 @@ public class FurnitureBedroomBlocks {
         return toReturn;
     }
 
-    private static <T extends Block> Supplier<Item> registerBlockItem(String name, Supplier<T> block
-    ) {
-        return FurnitureItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
+    private static <T extends Block> Supplier<Item> registerBlockItem(String name, Supplier<T> block) {
+        return FurnitureItems.ITEMS.register(name, () -> {
+            Block actual = block.get();
+            Item.Properties properties = new Item.Properties();
+            return actual instanceof FurnitureBedBlock
+                    ? new FurnitureBannerItem(actual, properties)
+                    : new BlockItem(actual, properties);
+        });
     }
 
     public static void registerBedroomBlocks(IEventBus eventBus) {

@@ -401,6 +401,11 @@ public class MapleClient implements ClientModInitializer {
         BlockEntityRendererFactories.register(FurnitureBlockEntityType.Plate_BLOCK_ENTITY, PlateBlockEntityRenderer::new);
         BlockEntityRendererFactories.register(FurnitureBlockEntityType.GLASS_TABLE_BLOCK_ENTITY, GlassTableBlockEntityRenderer::new);
         BlockEntityRendererFactories.register(FurnitureBlockEntityType.BOOK_DESK_BLOCK_ENTITY, BookDeskBlockEntityRenderer::new);
+        BlockEntityRendererFactories.register(FurnitureBlockEntityType.Bed_BLOCK_ENTITY, FurnitureBedBlockEntityRenderer::new);
+        BlockEntityRendererFactories.register(FurnitureBlockEntityType.Mirror_BLOCK_ENTITY, MirrorBlockEntityRenderer::new);
+        BlockEntityRendererFactories.register(FurnitureBlockEntityType.Divider_BLOCK_ENTITY, DividerBlockEntityRenderer::new);
+        BlockEntityRendererFactories.register(FurnitureBlockEntityType.Cushion_BLOCK_ENTITY, CushionBlockEntityRenderer::new);
+        BlockEntityRendererFactories.register(FurnitureBlockEntityType.CoffeeChair_BLOCK_ENTITY, CoffeeChairBlockEntityRenderer::new);
     }
 
     @Environment(EnvType.CLIENT)

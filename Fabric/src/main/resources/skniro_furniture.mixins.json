@@ -4,8 +4,13 @@
   "package": "com.skniro.skniro_furniture.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "BannerItemMixin"
   ],
   "client": [
+    "LoomScreenMixin",
+    "HandledScreenAccessor",
+    "ItemRendererMixin",
+    "GameRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

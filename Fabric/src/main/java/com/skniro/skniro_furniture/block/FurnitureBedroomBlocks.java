@@ -2,6 +2,7 @@ package com.skniro.skniro_furniture.block;
 
 import com.skniro.skniro_furniture.Furniture;
 import com.skniro.skniro_furniture.block.init.*;
+import com.skniro.skniro_furniture.item.FurnitureBannerItem;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
@@ -21,6 +22,29 @@ import java.util.function.Function;
 import static net.minecraft.block.Blocks.createLightLevelFromLitBlockState;
 
 public class FurnitureBedroomBlocks {
+    public static final Block OAK_PLANKS_MIRROR = registerMirror("oak_planks_mirror");
+    public static final Block OAK_WOOD_MIRROR = registerMirror("oak_wood_mirror");
+    public static final Block SPRUCE_PLANKS_MIRROR = registerMirror("spruce_planks_mirror");
+    public static final Block SPRUCE_WOOD_MIRROR = registerMirror("spruce_wood_mirror");
+    public static final Block BIRCH_PLANKS_MIRROR = registerMirror("birch_planks_mirror");
+    public static final Block BIRCH_WOOD_MIRROR = registerMirror("birch_wood_mirror");
+    public static final Block JUNGLE_PLANKS_MIRROR = registerMirror("jungle_planks_mirror");
+    public static final Block JUNGLE_WOOD_MIRROR = registerMirror("jungle_wood_mirror");
+    public static final Block ACACIA_PLANKS_MIRROR = registerMirror("acacia_planks_mirror");
+    public static final Block ACACIA_WOOD_MIRROR = registerMirror("acacia_wood_mirror");
+    public static final Block DARK_OAK_PLANKS_MIRROR = registerMirror("dark_oak_planks_mirror");
+    public static final Block DARK_OAK_WOOD_MIRROR = registerMirror("dark_oak_wood_mirror");
+    public static final Block MANGROVE_PLANKS_MIRROR = registerMirror("mangrove_planks_mirror");
+    public static final Block MANGROVE_WOOD_MIRROR = registerMirror("mangrove_wood_mirror");
+    public static final Block CHERRY_PLANKS_MIRROR = registerMirror("cherry_planks_mirror");
+    public static final Block CHERRY_WOOD_MIRROR = registerMirror("cherry_wood_mirror");
+    public static final Block CRIMSON_PLANKS_MIRROR = registerMirror("crimson_planks_mirror");
+    public static final Block CRIMSON_HYPHAE_MIRROR = registerMirror("crimson_wood_mirror");
+    public static final Block WARPED_PLANKS_MIRROR = registerMirror("warped_planks_mirror");
+    public static final Block WARPED_HYPHAE_MIRROR = registerMirror("warped_wood_mirror");
+    public static final Block BAMBOO_PLANKS_MIRROR = registerMirror("bamboo_planks_mirror");
+    public static final Block BAMBOO_BLOCK_MIRROR = registerMirror("bamboo_wood_mirror");
+
     public static final Block OAK_PLANKS_BEDSIDE_CABINET = registerBlock("oak_planks_bedside_cabinet", new BedsideCabinetBlock(AbstractBlock.Settings.copy(Blocks.OAK_PLANKS).nonOpaque()));
     public static final Block OAK_WOOD_BEDSIDE_CABINET = registerBlock("oak_wood_bedside_cabinet", new BedsideCabinetBlock(AbstractBlock.Settings.copy(Blocks.OAK_PLANKS).nonOpaque()));
     public static final Block SPRUCE_PLANKS_BEDSIDE_CABINET = registerBlock("spruce_planks_bedside_cabinet", new BedsideCabinetBlock(AbstractBlock.Settings.copy(Blocks.SPRUCE_PLANKS).nonOpaque()));
@@ -470,6 +494,10 @@ public class FurnitureBedroomBlocks {
     public static final Block BED_WARPED_BLACK_PLANK = registerBlock("warped_black_plank_bed", new FurnitureBedBlock(DyeColor.BLACK, AbstractBlock.Settings.create().mapColor(DyeColor.BLACK).sounds(BlockSoundGroup.WOOD).strength(0.2F).nonOpaque().burnable().pistonBehavior(PistonBehavior.DESTROY)));
     public static final Block BED_WARPED_BLACK_WOOD = registerBlock("warped_black_wood_bed", new FurnitureBedBlock(DyeColor.BLACK, AbstractBlock.Settings.create().mapColor(DyeColor.BLACK).sounds(BlockSoundGroup.WOOD).strength(0.2F).nonOpaque().burnable().pistonBehavior(PistonBehavior.DESTROY)));
 
+    private static Block registerMirror(String name) {
+        return registerBlock(name, new MirrorBlock(AbstractBlock.Settings.copy(Blocks.OAK_PLANKS).sounds(BlockSoundGroup.GLASS).nonOpaque()));
+    }
+
     private static Block registerBlockWithoutItem(String name, Block block) {
         return Registry.register(Registries.BLOCK, Identifier.of(Furniture.MOD_ID, name), block);
     }
@@ -480,8 +508,11 @@ public class FurnitureBedroomBlocks {
     }
 
     private static Item registerBlockItem(String name, Block block) {
-        return Registry.register(Registries.ITEM, Identifier.of(Furniture.MOD_ID, name),
-                new BlockItem(block, new Item.Settings()));
+        Item.Settings settings = new Item.Settings();
+        Item item = block instanceof FurnitureBedBlock
+                ? new FurnitureBannerItem(block, settings)
+                : new BlockItem(block, settings);
+        return Registry.register(Registries.ITEM, Identifier.of(Furniture.MOD_ID, name), item);
     }
 
     public static void registerBedroomBlocks() {

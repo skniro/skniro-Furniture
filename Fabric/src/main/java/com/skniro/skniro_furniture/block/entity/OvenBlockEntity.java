@@ -36,7 +36,9 @@ public class OvenBlockEntity extends AbstractFurnaceBlockEntity {
 
     @Override
     public void markDirty() {
-        world.updateListeners(pos, getCachedState(), getCachedState(), 3);
+        if (this.world != null) {
+            this.world.updateListeners(this.pos, getCachedState(), getCachedState(), 3);
+        }
         super.markDirty();
     }
 

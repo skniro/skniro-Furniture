@@ -49,8 +49,11 @@ public class KitchenSinkBlockEntityRenderer implements BlockEntityRenderer<Kitch
 
 
     private int getLightLevel(Level world, BlockPos pos) {
+        if (world == null) {
+            return LightTexture.FULL_BRIGHT;
+        }
         int bLight = world.getBrightness(LightLayer.BLOCK, pos);
         int sLight = world.getBrightness(LightLayer.SKY, pos);
-        return LightTexture.pack(bLight, Math.max(sLight, 15));
+        return LightTexture.pack(bLight, sLight);
     }
 }

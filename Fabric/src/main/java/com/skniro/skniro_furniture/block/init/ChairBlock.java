@@ -53,6 +53,17 @@ public class ChairBlock extends HorizontalFacingBlock {
     }
 
     @Override
+    protected void onStateReplaced(BlockState state, World world, BlockPos pos, BlockState newState, boolean moved) {
+        if (!state.isOf(newState.getBlock())) {
+            for (ChairEntity seat : world.getEntitiesByType(MapleEntityType.CHAIR_ENTITY, new Box(pos), chair -> true)) {
+                seat.removeAllPassengers();
+                seat.discard();
+            }
+        }
+        super.onStateReplaced(state, world, pos, newState, moved);
+    }
+
+    @Override
     public VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
         return SHAPE;
     }
