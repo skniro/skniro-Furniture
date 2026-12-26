@@ -2,7 +2,6 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "bonus_rolls": 0.0,
       "conditions": [
         {
           "condition": "minecraft:survives_explosion"
@@ -18,6 +17,17 @@
               "properties": {
                 "part": "head"
               }
+            }
+          ],
+          "functions": [
+            {
+              "function": "minecraft:copy_components",
+              "include": [
+                "minecraft:base_color",
+                "minecraft:banner_patterns",
+                "minecraft:custom_name"
+              ],
+              "source": "block_entity"
             }
           ],
           "name": "skniro_furniture:crimson_yellow_plank_bed"

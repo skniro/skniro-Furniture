@@ -1,30 +1,32 @@
 {
-  "display": {
-    "icon": {
-      "id": "skniro_furniture:acacia_allay_draw"
-    },
-    "title": {
-      "translate": "advancements.skniro_furniture.animal_painting.title"
-    },
-    "description": {
-      "translate": "advancements.skniro_furniture.animal_painting.description"
-    },
-    "frame": "task",
-    "show_toast": true,
-    "announce_to_chat": true,
-    "hidden": false
-  },
+  "parent": "skniro_furniture:decorative_art",
   "criteria": {
     "get_animal_painting": {
-      "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "items": "#skniro_furniture:animal_paintings"
           }
         ]
-      }
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
-  "parent": "skniro_furniture:decorative_art"
+  "display": {
+    "description": {
+      "translate": "advancements.skniro_furniture.animal_painting.description"
+    },
+    "icon": {
+      "id": "skniro_furniture:acacia_allay_draw"
+    },
+    "title": {
+      "translate": "advancements.skniro_furniture.animal_painting.title"
+    }
+  },
+  "requirements": [
+    [
+      "get_animal_painting"
+    ]
+  ],
+  "sends_telemetry_event": true
 }

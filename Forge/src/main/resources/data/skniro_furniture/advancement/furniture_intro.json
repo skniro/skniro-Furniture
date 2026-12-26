@@ -1,60 +1,72 @@
 {
-  "display": {
-    "icon": {
-      "id": "skniro_furniture:acacia_plank_chair"
-    },
-    "title": {
-      "translate": "advancements.skniro_furniture.furniture_intro.title"
-    },
-    "description": {
-      "translate": "advancements.skniro_furniture.furniture_intro.description"
-    },
-    "frame": "goal",
-    "show_toast": true,
-    "announce_to_chat": true,
-    "hidden": false
-  },
+  "parent": "skniro_furniture:furnishing",
   "criteria": {
-    "get_cushion": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": "#skniro_furniture:cushions"
-          }
-        ]
-      }
-    },
     "get_chair": {
-      "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "items": "#skniro_furniture:chairs"
           }
         ]
-      }
+      },
+      "trigger": "minecraft:inventory_changed"
     },
     "get_coffee_chair": {
-      "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "items": "#skniro_furniture:coffee_chairs"
           }
         ]
-      }
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "get_cushion": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#skniro_furniture:cushions"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
     },
     "get_sofa": {
-      "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "items": "#skniro_furniture:sofas"
           }
         ]
-      }
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
-  "parent": "skniro_furniture:furnishing"
+  "display": {
+    "description": {
+      "translate": "advancements.skniro_furniture.furniture_intro.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "skniro_furniture:acacia_plank_chair"
+    },
+    "title": {
+      "translate": "advancements.skniro_furniture.furniture_intro.title"
+    }
+  },
+  "requirements": [
+    [
+      "get_cushion"
+    ],
+    [
+      "get_chair"
+    ],
+    [
+      "get_coffee_chair"
+    ],
+    [
+      "get_sofa"
+    ]
+  ],
+  "sends_telemetry_event": true
 }

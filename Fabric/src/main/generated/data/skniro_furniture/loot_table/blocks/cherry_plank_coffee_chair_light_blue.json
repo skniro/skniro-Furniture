@@ -10,6 +10,17 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:copy_components",
+              "include": [
+                "minecraft:base_color",
+                "minecraft:banner_patterns",
+                "minecraft:custom_name"
+              ],
+              "source": "block_entity"
+            }
+          ],
           "name": "skniro_furniture:cherry_plank_coffee_chair_light_blue"
         }
       ],

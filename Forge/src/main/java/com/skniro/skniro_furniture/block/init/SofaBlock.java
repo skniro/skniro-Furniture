@@ -1,12 +1,9 @@
 package com.skniro.skniro_furniture.block.init;
 
 import com.mojang.serialization.MapCodec;
-import com.skniro.skniro_furniture.entity.MapleEntityType;
-import com.skniro.skniro_furniture.entity.furniture.ChairEntity;
-import com.skniro.skniro_furniture.entity.furniture.SofaEntity;
-import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
+import com.skniro.skniro_furniture.entity.MapleEntityType;
+import com.skniro.skniro_furniture.entity.furniture.SofaEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -29,23 +26,27 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 public class SofaBlock extends HorizontalDirectionalBlock {
     public static final BooleanProperty LEFT = BooleanProperty.create("left");
     public static final BooleanProperty RIGHT = BooleanProperty.create("right");
 
-    public static final MapCodec<SofaBlock> CODEC = simpleCodec(SofaBlock::new);
 
     private static final VoxelShape SHAPE = Block.box(0.0, 0.0, 0.0, 16.0, 16.0, 16.0);
 
-    public SofaBlock(Properties settings) {
-        super(settings);
-        this.registerDefaultState(this.stateDefinition.any().setValue(LEFT,false).setValue(RIGHT,false));
-    }
+    public static final MapCodec<SofaBlock> CODEC = simpleCodec(SofaBlock::new);
 
     @Override
     protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
         return CODEC;
+    }
+
+    public SofaBlock(Properties settings) {
+        super(settings);
+        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LEFT,false).setValue(RIGHT,false));
     }
 
     @Override
@@ -77,6 +78,15 @@ public class SofaBlock extends HorizontalDirectionalBlock {
             player.startRiding(entity);
         }
         return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean moved) {
+        for (SofaEntity seat : level.getEntities(MapleEntityType.SOFA_ENTITY.get(), new AABB(pos), chair -> true)) {
+            seat.ejectPassengers();
+            seat.discard();
+        }
+        super.affectNeighborsAfterRemoval(state, level, pos, moved);
     }
 
 

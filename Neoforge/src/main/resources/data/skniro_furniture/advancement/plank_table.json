@@ -1,30 +1,32 @@
 {
-  "display": {
-    "icon": {
-      "id": "skniro_furniture:acacia_table"
-    },
-    "title": {
-      "translate": "advancements.skniro_furniture.plank_table.title"
-    },
-    "description": {
-      "translate": "advancements.skniro_furniture.plank_table.description"
-    },
-    "frame": "task",
-    "show_toast": true,
-    "announce_to_chat": true,
-    "hidden": false
-  },
+  "parent": "skniro_furniture:carpentry_basics",
   "criteria": {
     "get_plank_table": {
-      "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "items": "#skniro_furniture:plank_tables"
           }
         ]
-      }
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
-  "parent": "skniro_furniture:carpentry_basics"
+  "display": {
+    "description": {
+      "translate": "advancements.skniro_furniture.plank_table.description"
+    },
+    "icon": {
+      "id": "skniro_furniture:acacia_table"
+    },
+    "title": {
+      "translate": "advancements.skniro_furniture.plank_table.title"
+    }
+  },
+  "requirements": [
+    [
+      "get_plank_table"
+    ]
+  ],
+  "sends_telemetry_event": true
 }

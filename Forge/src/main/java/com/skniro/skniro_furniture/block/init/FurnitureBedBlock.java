@@ -1,44 +1,38 @@
 package com.skniro.skniro_furniture.block.init;
 
 import com.mojang.math.OctahedralGroup;
-import com.mojang.math.Quadrant;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.skniro.skniro_furniture.block.entity.FurnitureBedBlockEntity;
-import net.minecraft.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Util;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.vehicle.DismountHelper;
+import net.minecraft.world.item.BannerItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.CollisionGetter;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.ScheduledTickAccess;
-import net.minecraft.world.level.block.BedBlock;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.DoubleBlockCombiner;
-import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.entity.BannerBlockEntity;
+import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BedPart;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.EnumProperty;
-import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -46,12 +40,13 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.apache.commons.lang3.ArrayUtils;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Consumer;
 
-public class FurnitureBedBlock extends BedBlock implements EntityBlock {
-    public static final MapCodec<FurnitureBedBlock> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(DyeColor.CODEC.fieldOf("color").forGetter(FurnitureBedBlock::getColor), propertiesCodec()).apply(instance, FurnitureBedBlock::new));
+public class FurnitureBedBlock extends BedBlock implements EntityBlock, BannerDecoratedBlock {
     public static final EnumProperty<BedPart> PART;
     public static final BooleanProperty OCCUPIED;
     private static final Map SHAPES_BY_DIRECTION;
@@ -68,7 +63,7 @@ public class FurnitureBedBlock extends BedBlock implements EntityBlock {
     }
 
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new FurnitureBedBlockEntity(pos, state, this.color);
+        return new FurnitureBedBlockEntity(pos, state);
     }
 
 /*    protected ItemStack getPickStack(WorldView world, BlockPos pos, BlockState state, boolean includeData) {
@@ -82,6 +77,20 @@ public class FurnitureBedBlock extends BedBlock implements EntityBlock {
 
     public DyeColor getColor() {
         return this.color;
+    }
+
+    @Override
+    public List<BlockPos> getDecorationPositions(Level world, BlockPos pos, BlockState state) {
+        BedPart part = state.getValue(PART);
+        Direction facing = state.getValue(FACING);
+        BlockPos otherPos = part == BedPart.FOOT ? pos.relative(facing) : pos.relative(facing.getOpposite());
+        List<BlockPos> positions = new ArrayList<>();
+        positions.add(pos);
+        BlockState otherState = world.getBlockState(otherPos);
+        if (otherState.is(this) && otherState.getValue(PART) != part) {
+            positions.add(otherPos);
+        }
+        return positions;
     }
 
     @Nullable
@@ -238,6 +247,12 @@ public class FurnitureBedBlock extends BedBlock implements EntityBlock {
             world.setBlock(blockPos, (BlockState)state.setValue(PART, BedPart.HEAD), 3);
             world.updateNeighborsAt(pos, Blocks.AIR);
             state.updateNeighbourShapes(world, pos, 3);
+
+            if (world.getBlockEntity(pos) instanceof FurnitureBedBlockEntity foot && foot.isDecorated()
+                    && world.getBlockEntity(blockPos) instanceof FurnitureBedBlockEntity head) {
+                head.copyDecorationFrom(foot);
+                foot.markUpdated();
+            }
         }
 
     }

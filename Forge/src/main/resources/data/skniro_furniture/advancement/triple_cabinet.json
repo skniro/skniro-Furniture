@@ -1,30 +1,32 @@
 {
-  "display": {
-    "icon": {
-      "id": "skniro_furniture:acacia_plank_triple_cabinet"
-    },
-    "title": {
-      "translate": "advancements.skniro_furniture.triple_cabinet.title"
-    },
-    "description": {
-      "translate": "advancements.skniro_furniture.triple_cabinet.description"
-    },
-    "frame": "task",
-    "show_toast": true,
-    "announce_to_chat": true,
-    "hidden": false
-  },
+  "parent": "skniro_furniture:storage_master",
   "criteria": {
     "get_triple_cabinet": {
-      "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "items": "#skniro_furniture:triple_cabinets"
           }
         ]
-      }
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
-  "parent": "skniro_furniture:storage_master"
+  "display": {
+    "description": {
+      "translate": "advancements.skniro_furniture.triple_cabinet.description"
+    },
+    "icon": {
+      "id": "skniro_furniture:acacia_plank_triple_cabinet"
+    },
+    "title": {
+      "translate": "advancements.skniro_furniture.triple_cabinet.title"
+    }
+  },
+  "requirements": [
+    [
+      "get_triple_cabinet"
+    ]
+  ],
+  "sends_telemetry_event": true
 }

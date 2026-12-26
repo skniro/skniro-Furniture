@@ -1,30 +1,32 @@
 {
-  "display": {
-    "icon": {
-      "id": "skniro_furniture:black_ceiling_lamp"
-    },
-    "title": {
-      "translate": "advancements.skniro_furniture.ceiling_lamp.title"
-    },
-    "description": {
-      "translate": "advancements.skniro_furniture.ceiling_lamp.description"
-    },
-    "frame": "task",
-    "show_toast": true,
-    "announce_to_chat": true,
-    "hidden": false
-  },
+  "parent": "skniro_furniture:decorative_art",
   "criteria": {
     "get_ceiling_lamp": {
-      "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "items": "#skniro_furniture:ceiling_lamps"
           }
         ]
-      }
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
-  "parent": "skniro_furniture:decorative_art"
+  "display": {
+    "description": {
+      "translate": "advancements.skniro_furniture.ceiling_lamp.description"
+    },
+    "icon": {
+      "id": "skniro_furniture:black_ceiling_lamp"
+    },
+    "title": {
+      "translate": "advancements.skniro_furniture.ceiling_lamp.title"
+    }
+  },
+  "requirements": [
+    [
+      "get_ceiling_lamp"
+    ]
+  ],
+  "sends_telemetry_event": true
 }

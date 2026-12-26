@@ -1,30 +1,32 @@
 {
-  "display": {
-    "icon": {
-      "id": "skniro_furniture:acacia_black_glass_sliding_door"
-    },
-    "title": {
-      "translate": "advancements.skniro_furniture.glass_sliding_door.title"
-    },
-    "description": {
-      "translate": "advancements.skniro_furniture.glass_sliding_door.description"
-    },
-    "frame": "task",
-    "show_toast": true,
-    "announce_to_chat": true,
-    "hidden": false
-  },
+  "parent": "skniro_furniture:windows_and_doors",
   "criteria": {
     "get_glass_sliding_door": {
-      "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "items": "#skniro_furniture:glass_sliding_doors"
           }
         ]
-      }
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
-  "parent": "skniro_furniture:windows_and_doors"
+  "display": {
+    "description": {
+      "translate": "advancements.skniro_furniture.glass_sliding_door.description"
+    },
+    "icon": {
+      "id": "skniro_furniture:acacia_black_glass_sliding_door"
+    },
+    "title": {
+      "translate": "advancements.skniro_furniture.glass_sliding_door.title"
+    }
+  },
+  "requirements": [
+    [
+      "get_glass_sliding_door"
+    ]
+  ],
+  "sends_telemetry_event": true
 }

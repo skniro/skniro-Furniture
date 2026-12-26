@@ -1,30 +1,32 @@
 {
-  "display": {
-    "icon": {
-      "id": "skniro_furniture:black_wood_divider"
-    },
-    "title": {
-      "translate": "advancements.skniro_furniture.curtain.title"
-    },
-    "description": {
-      "translate": "advancements.skniro_furniture.curtain.description"
-    },
-    "frame": "task",
-    "show_toast": true,
-    "announce_to_chat": true,
-    "hidden": false
-  },
+  "parent": "skniro_furniture:bedroom_setup",
   "criteria": {
     "get_curtain": {
-      "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "items": "#skniro_furniture:curtains"
           }
         ]
-      }
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
-  "parent": "skniro_furniture:bedroom_setup"
+  "display": {
+    "description": {
+      "translate": "advancements.skniro_furniture.curtain.description"
+    },
+    "icon": {
+      "id": "skniro_furniture:black_wood_divider"
+    },
+    "title": {
+      "translate": "advancements.skniro_furniture.curtain.title"
+    }
+  },
+  "requirements": [
+    [
+      "get_curtain"
+    ]
+  ],
+  "sends_telemetry_event": true
 }
