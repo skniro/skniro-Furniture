@@ -5,8 +5,13 @@
   "compatibilityLevel": "JAVA_21",
   "refmap": "skniro_furniture.refmap.json",
   "mixins": [
+    "BannerItemMixin"
   ],
   "client": [
+    "SpecialModelRenderersMixin",
+    "LoomScreenMixin",
+    "AbstractContainerScreenAccessor",
+    "GameRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

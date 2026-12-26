@@ -6,17 +6,102 @@ import com.skniro.skniro_furniture.block.FurnitureBedroomBlocks;
 import com.skniro.skniro_furniture.block.FurnitureKitchenBlocks;
 import com.skniro.skniro_furniture.block.FurnitureLivingroomBlocks;
 import com.skniro.skniro_furniture.block.MapleFurnitureBlocks;
+import com.skniro.skniro_furniture.block.init.CoffeeChairBlock;
+import com.skniro.skniro_furniture.block.init.CushionBlock;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
 import net.minecraft.util.datafix.fixes.References;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
+import java.util.List;
+
 
 public class FurnitureBlockEntityType {
+    public static final BlockEntityType<DividerBlockEntity> Divider_BLOCK_ENTITY =
+            create("divider_block_entity",
+                    FabricBlockEntityTypeBuilder.create(DividerBlockEntity::new,
+                            MapleFurnitureBlocks.WHITE_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.ORANGE_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.MAGENTA_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.LIGHT_BLUE_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.YELLOW_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.LIME_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.PINK_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.GRAY_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.LIGHT_GRAY_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.CYAN_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.PURPLE_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.BLUE_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.BROWN_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.GREEN_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.RED_WOOD_DIVIDER,
+                            MapleFurnitureBlocks.BLACK_WOOD_DIVIDER));
+
+    public static final BlockEntityType<CushionBlockEntity> Cushion_BLOCK_ENTITY =
+            create("cushion_block_entity",
+                    FabricBlockEntityTypeBuilder.create(CushionBlockEntity::new)
+                            .addBlocks(cushionBlocks()));
+
+    /** All registered cushion variants (192 blocks). Blocks are registered before this class initializes. */
+    private static List<Block> cushionBlocks() {
+        List<Block> blocks = BuiltInRegistries.BLOCK.stream()
+                .filter(block -> block instanceof CushionBlock)
+                .toList();
+        if (blocks.isEmpty()) {
+            throw new IllegalStateException("Cushion blocks must be registered before the cushion block entity type");
+        }
+        return blocks;
+    }
+
+    public static final BlockEntityType<CoffeeChairBlockEntity> CoffeeChair_BLOCK_ENTITY =
+            create("coffee_chair_block_entity",
+                    FabricBlockEntityTypeBuilder.create(CoffeeChairBlockEntity::new)
+                            .addBlocks(coffeeChairBlocks()));
+
+    /** All registered coffee chair variants (192 blocks). Blocks are registered before this class initializes. */
+    private static List<Block> coffeeChairBlocks() {
+        List<Block> blocks = BuiltInRegistries.BLOCK.stream()
+                .filter(block -> block instanceof CoffeeChairBlock)
+                .toList();
+        if (blocks.isEmpty()) {
+            throw new IllegalStateException("Coffee chair blocks must be registered before the coffee chair block entity type");
+        }
+        return blocks;
+    }
+
+    public static final BlockEntityType<MirrorBlockEntity> Mirror_BLOCK_ENTITY =
+            create("mirror_block_entity",
+                    FabricBlockEntityTypeBuilder.create(MirrorBlockEntity::new,
+                            FurnitureBedroomBlocks.OAK_PLANKS_MIRROR,
+                            FurnitureBedroomBlocks.OAK_WOOD_MIRROR,
+                            FurnitureBedroomBlocks.PALE_OAK_PLANKS_MIRROR,
+                            FurnitureBedroomBlocks.PALE_OAK_WOOD_MIRROR,
+                            FurnitureBedroomBlocks.SPRUCE_PLANKS_MIRROR,
+                            FurnitureBedroomBlocks.SPRUCE_WOOD_MIRROR,
+                            FurnitureBedroomBlocks.BIRCH_PLANKS_MIRROR,
+                            FurnitureBedroomBlocks.BIRCH_WOOD_MIRROR,
+                            FurnitureBedroomBlocks.JUNGLE_PLANKS_MIRROR,
+                            FurnitureBedroomBlocks.JUNGLE_WOOD_MIRROR,
+                            FurnitureBedroomBlocks.ACACIA_PLANKS_MIRROR,
+                            FurnitureBedroomBlocks.ACACIA_WOOD_MIRROR,
+                            FurnitureBedroomBlocks.DARK_OAK_PLANKS_MIRROR,
+                            FurnitureBedroomBlocks.DARK_OAK_WOOD_MIRROR,
+                            FurnitureBedroomBlocks.MANGROVE_PLANKS_MIRROR,
+                            FurnitureBedroomBlocks.MANGROVE_WOOD_MIRROR,
+                            FurnitureBedroomBlocks.CHERRY_PLANKS_MIRROR,
+                            FurnitureBedroomBlocks.CHERRY_WOOD_MIRROR,
+                            FurnitureBedroomBlocks.CRIMSON_PLANKS_MIRROR,
+                            FurnitureBedroomBlocks.CRIMSON_HYPHAE_MIRROR,
+                            FurnitureBedroomBlocks.WARPED_PLANKS_MIRROR,
+                            FurnitureBedroomBlocks.WARPED_HYPHAE_MIRROR,
+                            FurnitureBedroomBlocks.BAMBOO_PLANKS_MIRROR,
+                            FurnitureBedroomBlocks.BAMBOO_BLOCK_MIRROR));
+
     public static final BlockEntityType<CabinetBlockEntity> Cabinet_BLOCK_ENTITY =
             create("cabinet_block_entity",
                     FabricBlockEntityTypeBuilder.create(CabinetBlockEntity::new,
@@ -1004,8 +1089,6 @@ public class FurnitureBlockEntityType {
                             FurnitureBedroomBlocks.BAMBOO_BLOCK_BOOK_Desk
                     )
             );
-
-
 
 
     private static <T extends BlockEntity> BlockEntityType create(String id, FabricBlockEntityTypeBuilder<T> builder) {
